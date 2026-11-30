@@ -45,8 +45,9 @@ export default function App() {
             <Route path="usuario" element={<Usuario />} />
           </Route>
 
+          {/* Asistencia */}
           <Route element={<RequirePermission permission={P.ATTENDANCE_VIEW} />}>
-  <Route path="asistencia" element={<Asistencia />} />
+            <Route path="asistencia" element={<Asistencia />} />
           </Route>
 
           <Route element={<RequirePermission permission={P.REPORTS_VIEW} />}>
