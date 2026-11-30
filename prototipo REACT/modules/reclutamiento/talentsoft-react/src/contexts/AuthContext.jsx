@@ -50,12 +50,27 @@ function toPublicUser(user) {
   const { password, ...publicUser } = user;
   return publicUser;
 }
-
+/** Usuarios de prueba + empleados registrados (con sus roles actualizados). */
+function getAllUsers() {
+  try {
+    const raw = window.localStorage.getItem('ts-employees');
+    if (raw) {
+      const stored = JSON.parse(raw);
+      return stored.map((e) => {
+        const mock = MOCK_USERS.find((m) => m.id === e.id && m.email === e.email);
+        return { ...e, password: e.password ?? mock?.password };
+      });
+    }
+  } catch {
+    /* se usa solo MOCK_USERS */
+  }
+  return MOCK_USERS;
+}
 export function AuthProvider({ children }) {
   // Restaura la sesión de forma síncrona para evitar un "flash" del login.
   const [user, setUser] = useState(() => {
     const storedId = readStoredUserId();
-    const found = MOCK_USERS.find((u) => u.id === storedId);
+    const found = getAllUsers().find((u) => u.id === storedId);
     return found ? toPublicUser(found) : null;
   });
 
@@ -63,7 +78,7 @@ export function AuthProvider({ children }) {
   const login = useCallback(async ({ email, password, remember = false }) => {
     await new Promise((resolve) => setTimeout(resolve, 500));
 
-    const found = MOCK_USERS.find(
+    const found = getAllUsers().find(
       (u) => u.email === email.trim().toLowerCase() && u.password === password,
     );
     if (!found) return { ok: false, error: 'Correo o contraseña incorrectos.' };
