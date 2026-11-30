@@ -27,6 +27,7 @@ import Pipeline from './pages/recruitment/Pipeline';
 import BancoCandidatos from './pages/recruitment/BancoCandidatos';
 import EvaluacionTecnica from './pages/recruitment/EvaluacionTecnica';
 import HistorialProceso from './pages/recruitment/HistorialProceso';
+import Asistencia from './modules/procesos-administrativos/Asistencia';
 
 export default function App() {
   return (
@@ -45,10 +46,7 @@ export default function App() {
           </Route>
 
           <Route element={<RequirePermission permission={P.ATTENDANCE_VIEW} />}>
-            <Route
-              path="asistencia"
-              element={<ModulePlaceholder title="Asistencia" description="Registro de entradas y salidas del personal." />}
-            />
+  <Route path="asistencia" element={<Asistencia />} />
           </Route>
 
           <Route element={<RequirePermission permission={P.REPORTS_VIEW} />}>
