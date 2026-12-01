@@ -1,0 +1,136 @@
+/* =====================================================
+   PANEL PRINCIPAL DE USUARIO
+===================================================== */
+
+.usuario-hub {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    color: var(--color-texto, #f1f5f9);
+}
+
+.usuario-header {
+    margin-bottom: 26px;
+}
+
+.usuario-kicker {
+    display: block;
+    color: var(--color-primario, #ff5722);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    margin-bottom: 6px;
+}
+
+.usuario-header h1 {
+    font-size: 32px;
+    margin: 0 0 6px;
+    color: var(--color-texto, #f1f5f9);
+}
+
+.usuario-descripcion {
+    color: var(--color-texto-suave, #94a3b8);
+    font-size: 14px;
+    margin: 0;
+}
+
+.usuario-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.usuario-tarjeta {
+    background: var(--bg-panel, #181d27);
+    border: 1px solid var(--border-panel, #2b3240);
+    border-radius: 12px;
+    padding: 24px;
+    cursor: pointer;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.usuario-tarjeta:hover {
+    border-color: var(--color-primario, #ff5722);
+    transform: translateY(-3px);
+}
+
+.usuario-tarjeta-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.usuario-icono {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: rgba(255, 87, 34, 0.12);
+    color: var(--color-primario, #ff5722);
+    font-size: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.usuario-badge {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-texto-suave, #94a3b8);
+    background: var(--bg-panel-alt, #1f2633);
+    border: 1px solid var(--border-panel, #2b3240);
+    padding: 5px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.usuario-tarjeta h2 {
+    font-size: 20px;
+    margin: 0 0 8px;
+    color: var(--color-texto, #f1f5f9);
+}
+
+.usuario-tarjeta p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-texto-suave, #94a3b8);
+    margin: 0;
+    flex: 1;
+}
+
+.usuario-ver-mas {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 18px;
+    color: var(--color-primario, #ff5722);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Modo claro */
+body.light-mode .usuario-tarjeta {
+    background: #ffffff;
+    border-color: var(--border-panel);
+}
+
+body.light-mode .usuario-header h1,
+body.light-mode .usuario-tarjeta h2 {
+    color: #1c1c1e;
+}
+
+body.light-mode .usuario-badge {
+    background: #f8fafc;
+    color: #475569;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+    .usuario-tarjetas {
+        grid-template-columns: 1fr;
+    }
+}
