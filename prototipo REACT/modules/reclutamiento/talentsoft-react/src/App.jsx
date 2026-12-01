@@ -28,6 +28,8 @@ import BancoCandidatos from './pages/recruitment/BancoCandidatos';
 import EvaluacionTecnica from './pages/recruitment/EvaluacionTecnica';
 import HistorialProceso from './pages/recruitment/HistorialProceso';
 import Asistencia from './modules/procesos-administrativos/Asistencia';
+import Configuracion from './modules/registrar-personal/configuracion/Configuracion';
+import Reportes from './modules/reportes/Reportes';
 
 export default function App() {
   return (
@@ -45,16 +47,13 @@ export default function App() {
             <Route path="usuario" element={<Usuario />} />
           </Route>
 
-          {/* Asistencia */}
+          {/* Asistencia (procesos-administrativos) */}
           <Route element={<RequirePermission permission={P.ATTENDANCE_VIEW} />}>
             <Route path="asistencia" element={<Asistencia />} />
           </Route>
 
           <Route element={<RequirePermission permission={P.REPORTS_VIEW} />}>
-            <Route
-              path="reportes"
-              element={<ModulePlaceholder title="Reportes e Indicadores Estadísticos" description="Análisis de gestión humana." />}
-            />
+            <Route path="reportes" element={<Reportes />} />
           </Route>
 
           <Route element={<RequirePermission permission={P.EVENTS_VIEW} />}>
@@ -64,11 +63,9 @@ export default function App() {
             />
           </Route>
 
+          {/* Configuración (registrar-personal) */}
           <Route element={<RequirePermission permission={P.SETTINGS_MANAGE} />}>
-            <Route
-              path="configuracion"
-              element={<ModulePlaceholder title="Configuración" description="Usuarios, roles y parámetros del sistema." />}
-            />
+            <Route path="configuracion" element={<Configuracion />} />
           </Route>
 
           {/* Módulo de Reclutamiento */}
