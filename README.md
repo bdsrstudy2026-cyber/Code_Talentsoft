@@ -1,104 +1,145 @@
-# TalentSoft 👔✨
+# TalentSoft
 
-Sistema web de gestión de talento humano enfocado en reclutamiento, asistencia y bienestar del personal. Interfaz 100% en español, con modo claro/oscuro y una única paleta visual (naranja `#ff5722` sobre panel slate oscuro) compartida por todos los módulos.
+Sistema web de gestión de talento humano enfocado en reclutamiento, asistencia y bienestar del personal. Interfaz 100 % en español, con modo claro/oscuro y una única paleta visual (naranja `#ff5722` sobre panel slate oscuro) compartida por todos los módulos.
 
-Proyecto académico del SENA (programa ADSO), desarrollado para **Dimon's Style**, una microempresa del sector confección, con el fin de digitalizar su gestión administrativa y de talento humano.
+Proyecto académico del SENA (programa Análisis y Desarrollo de Software, ADSO), desarrollado para **Dimon's Style**, una microempresa del sector confección, con el fin de digitalizar su gestión administrativa y de talento humano.
 
----
-
-## 👥 Equipo de Desarrollo
-
-* **Brayan Dario Sierra Ramirez** — *Líder de Integración y Desarrollo*
-* **David Steven Castro Garavito** — *Desarrollador de Software*
-* **Danier Felipe Herrera** — *Desarrollador de Software*
-* **Santiago Peña Bermúdez** — *Desarrollador de Software*
+> **Demo:** _(pendiente: enlace de GitHub Pages)_ · **Documentación:** [Docs_TalentSoft](https://github.com/bdsrstudy2026-cyber/Docs_TalentSoft)
 
 ---
 
-## 🏗️ Arquitectura del Repositorio
+## Capturas
 
-El repositorio está dividido en tres entornos principales para separar la maquetación base, la migración hacia el frontend moderno y el modelo de base de datos:
+<!-- Sube las imágenes a docs/img/ y reemplaza los nombres -->
+| Login | Dashboard | Pipeline de reclutamiento |
+| --- | --- | --- |
+| ![Login](docs/img/login.png) | ![Dashboard](docs/img/dashboard.png) | ![Pipeline](docs/img/pipeline.png) |
 
-```text
+---
+
+## Módulos
+
+TalentSoft se organiza en 4 áreas:
+
+| # | Módulo | Qué incluye |
+| --- | --- | --- |
+| 1 | **Registrar personal** | Registro de empleados, datos personales y contractuales, historial laboral y roles |
+| 2 | **Procesos administrativos** | Asistencia (entradas/salidas), solicitud de permisos, gestión de vacaciones, horas extra y alertas de vencimiento de contrato |
+| 3 | **Reclutamiento y selección** | Banco de candidatos, gestión de vacantes, pipeline de selección (Kanban), evaluación técnica e historial de procesos |
+| 4 | **Gestión del bienestar laboral** | Salud ocupacional, evaluación de desempeño, incentivos y bonos, capacitaciones y eventos institucionales |
+
+Además incluye login con sesión por roles, dashboard, calendario, reportes con gráficos y exportación a CSV, y configuración (usuarios, roles y permisos).
+
+---
+
+## Tecnologías
+
+| Capa | Tecnología |
+| --- | --- |
+| Frontend (actual) | React, JavaScript, CSS (datos simulados con `mockApi`, ver "Estado de la integración") |
+| Prototipo inicial | HTML5, CSS3, JavaScript |
+| Backend | Python (programación orientada a objetos) |
+| Base de datos | SQL relacional (`sql/talentsoftV.sql`) |
+| Control de versiones | Git y GitHub (flujo con ramas y pull requests) |
+| Despliegue | GitHub Pages _(pendiente para React)_ |
+
+---
+
+## Estructura del repositorio
+
+```
 Code_Talentsoft/
-├── prototipo HTML/             # [CONGELADO] Maquetación funcional completa (HTML5, CSS3, JS Vanilla + Backend POO)
-│   ├── login/                  # Inicio de sesión (puerta de entrada al sistema)
-│   ├── index.html              # Dashboard principal con métricas rápidas
-│   ├── Gestion_Vacantes.html   # Módulo de Reclutamiento y Selección
-│   ├── Pipeline.html           # Tablero Kanban interactivo
-│   ├── Banco_Candidatos.html   # Directorio y exportación CSV
-│   ├── evaluacion_tecnica.html # Pruebas prácticas
-│   ├── Historial_de_Procesos.html
-│   ├── asistencia/             # Reloj de marcación en vivo, permisos, vacaciones y alertas
-│   ├── calendario/             # Agenda de eventos por rol
-│   ├── reportes/               # Indicadores estadísticos y exportación legal
-│   ├── configuracion/          # Gestión de usuarios, roles y permisos
-│   ├── usuario/                # Perfil, incentivos, capacitación y salud ocupacional
-│   ├── css/                    # Estilos globales y variables de tema
-│   ├── js/                     # Lógica de sesión, sidebar y datasets
-│   ├── img/                    # Recursos visuales y fondos
-│   └── Backend/                # Esqueleto en Python (entidades y repositorios POO)
-│
-├── prototipo REACT/            # [PRÓXIMA FASE] Desarrollo del frontend definitivo en React
-│
-└── sql/                        # Scripts de creación, relaciones y datos iniciales de la BD
-    └── talentsoftV.sql
+├── prototipo HTML/      # Prototipo funcional en HTML, CSS y JS (+ Backend/ en Python)
+├── prototipo REACT/     # Aplicación en React (carpeta modules/ con cada módulo)
+├── sql/                 # Scripts de la base de datos (talentsoftV.sql)
+└── README.md
 ```
 
----
-
-## 🛠️ Tecnologías
-
-* **Prototipo Base (`prototipo HTML/`):** HTML5, CSS3 y JavaScript puro (sin frameworks). Los datos de prueba persisten en `localStorage` y `sessionStorage` para operar sin servidor. Incluye librería [Boxicons](https://boxicons.com/) y tipografía [Poppins](https://fonts.google.com/specimen/Poppins).
-* **Frontend Definitivo (`prototipo REACT/`):** React (en fase de inicialización).
-* **Backend & Base de Datos (`Backend/` y `sql/`):** Arquitectura orientada a objetos en Python y motor relacional SQL (`talentsoftV.sql`).
+> **Nota:** el prototipo HTML se conserva como referencia del diseño. La aplicación vigente es la de `prototipo REACT/`.
 
 ---
 
-## 🚀 Cómo ejecutar el Prototipo HTML
+## Estado de la integración
 
-Este prototipo representa la versión visual aprobada y **no requiere instalación**.
+| Parte | Estado |
+| --- | --- |
+| Interfaz en React (login, roles, módulos) | Implementada |
+| Datos del frontend | Simulados en memoria (`services/mockApi.js`, `data/`) |
+| Esquema SQL | Diseñado en `sql/talentsoftV.sql` |
+| Backend en Python | Desarrollado, pendiente de conectar con el frontend <!-- COMPLETAR: confirma si ya está conectado --> |
 
-1. Entra a la carpeta `prototipo HTML/login/`.
-2. Abre el archivo **`login.html`** con doble clic en tu navegador.
-
-> **Nota:** Si el navegador bloquea el video de fondo o las fuentes por políticas locales (`file://`), levanta un servidor estático dentro de la carpeta `prototipo HTML/`:
-> ```bash
-> npx serve .
-> # o con Python:
-> python -m http.server
-> ```
-
-### 🔑 Cuentas de Demostración
-
-El login valida contra los siguientes perfiles configurados en `prototipo HTML/login/login.js`:
-
-| Correo | Contraseña | Rol | Permisos / Vista |
-| :--- | :--- | :--- | :--- |
-| `admin@talentsoft.com` | `Talentsoft2026` | **Administrador** | Acceso total, alertas globales y gestión de incentivos/salud. |
-| `jefe@talentsoft.com` | `Talentsoft2026` | **Jefe** | Supervisión de equipo y alertas de contratos. |
-| `empleado@talentsoft.com` | `Talentsoft2026` | **Empleado** | Marcación de asistencia, perfil y consultas personales. |
-| `entrevistador@talentsoft.com` | `Talentsoft2026` | **Entrevistador** | Gestión de vacantes, pipeline y evaluación técnica. |
+La siguiente fase es reemplazar los datos simulados por llamadas al backend y a la base de datos.
 
 ---
 
-## 📦 Módulos Implementados
+## Cómo ejecutarlo
 
-| Módulo | Descripción funcional |
-| :--- | :--- |
-| **Login y Sesión** | Autenticación por rol (`localStorage` / `sessionStorage`) y protección de rutas mediante verificación de sesión activa. |
-| **Dashboard** | Resumen de estadísticas generales y accesos directos a los módulos operativos. |
-| **Reclutamiento** | Creación de vacantes, tablero Kanban (*Pipeline*) con arrastrar y soltar, banco de candidatos con exportación CSV, evaluación técnica e historial. |
-| **Asistencia** | Reloj en tiempo real (descuenta breaks), reinicio diario automático, solicitud de permisos/vacaciones con descuento de días, horas extra y alertas de contrato. |
-| **Calendario** | Programación y filtrado de eventos por fecha y rol. |
-| **Reportes** | Gráficas de ausentismo, productividad y retardos filtrables por mes/taller, con exportación CSV y respaldo normativo. |
-| **Bienestar (Usuario)** | Perfil personal, confirmación con firma digital de incentivos, material de capacitación y guías de salud ocupacional. |
-| **Configuración** | Registro de empleados y asignación dinámica de roles y permisos. |
+### Frontend (React)
+
+```bash
+cd "prototipo REACT"
+npm install
+npm run dev
+```
+
+<!-- COMPLETAR: confirma el comando real (npm start / npm run dev) y la URL local, por ejemplo http://localhost:5173 -->
+
+### Base de datos
+
+1. Crea una base de datos vacía en tu motor SQL.
+2. Ejecuta el script `sql/talentsoftV.sql`.
+
+<!-- COMPLETAR: motor usado (MySQL, PostgreSQL, SQLite...) y número de tablas -->
+
+### Backend (Python)
+
+```bash
+cd "prototipo HTML/Backend"
+python main.py
+```
+
+<!-- COMPLETAR: archivo de entrada, versión de Python y dependencias -->
 
 ---
 
-## 📌 Estado y Próximos Pasos
+## Roles y cuentas de prueba
 
-* ✅ **Prototipo HTML/CSS/JS:** Finalizado y congelado como referencia visual y funcional.
-* 🔄 **Base de Datos (`sql/`):** Esquema relacional estructurado (`talentsoftV.sql`) listo para integración.
-* ⏳ **Migración a React (`prototipo REACT/`):** Trasladar la interfaz hacia componentes modulares en React y conectar la API del backend.
+| Rol | Usuario | Contraseña |
+| --- | --- | --- |
+| Administrador | _(completar)_ | _(completar)_ |
+| Reclutador | _(completar)_ | _(completar)_ |
+| Jefe | _(completar)_ | _(completar)_ |
+| Empleado | _(completar)_ | _(completar)_ |
+
+<!-- Usa solo cuentas de demostración, nunca datos reales -->
+
+---
+
+## Flujo de trabajo con Git
+
+- `main`: versión estable, solo recibe cambios revisados.
+- `develop`: integración del trabajo del equipo.
+- `feature/*`: una rama por módulo o funcionalidad (por ejemplo `feature/react-reclutamiento`).
+
+Cada cambio entra por pull request a `develop` y, cuando todo funciona, se pasa a `main`. Los mensajes de commit siguen el formato `feat:`, `fix:`, `refactor:` y `docs:`.
+
+---
+
+## Equipo de desarrollo
+
+| Integrante | Aporte |
+| --- | --- |
+| **Brayan Dario Sierra Ramírez** (líder) | Módulo 3: Reclutamiento y selección; login, navbar y sistema de diseño; backend en Python; gestión del repositorio y documentación |
+| David Steven Castro Garavito | Módulo 1: Registrar personal |
+| Danier Felipe Herrera | Módulo 2: Procesos administrativos |
+| Santiago Peña Bermúdez | Módulo 4: Gestión del bienestar laboral |
+
+---
+
+## Documentación
+
+La documentación técnica está en el repositorio [Docs_TalentSoft](https://github.com/bdsrstudy2026-cyber/Docs_TalentSoft), organizada en 4 fases: análisis y requisitos, diseño y especificación, base de datos y modelado, y despliegue.
+
+## Estado del proyecto
+
+Proyecto en desarrollo como parte de la formación en el SENA (ADSO).
