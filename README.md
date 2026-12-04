@@ -77,12 +77,12 @@ La siguiente fase es reemplazar los datos simulados por llamadas al backend y a 
 ### Frontend (React)
 
 ```bash
-cd "prototipo REACT"
+cd "prototipo REACT/modules/reclutamiento/talentsoft-react"
 npm install
 npm run dev
+## Abre en tu navegador la dirección local que muestra la terminal, 
+## por ejemplo http://localhost:5173/.
 ```
-
-<!-- COMPLETAR: confirma el comando real (npm start / npm run dev) y la URL local, por ejemplo http://localhost:5173 -->
 
 ### Base de datos
 
@@ -106,10 +106,11 @@ python main.py
 
 | Rol | Usuario | Contraseña |
 | --- | --- | --- |
-| Administrador | _(completar)_ | _(completar)_ |
-| Reclutador | _(completar)_ | _(completar)_ |
-| Jefe | _(completar)_ | _(completar)_ |
-| Empleado | _(completar)_ | _(completar)_ |
+| Administrador | _(admin@talentsoft.com)_ | _(Talentsoft2026)_ |
+| Reclutador | _(entrevistador@talentsoft.com)_ | _(Talentsoft2026)_ |
+| Jefe | _(jefe@talentsoft.com)_ | _(Talentsoft2026)_ |
+| Supervisor | _(supervisor@talentsoft.com)_ | _(Talentsoft2026)_ |
+| Operario | _(empleado@talentsoft.com)_ | _(Talentsoft2026)_ |
 
 <!-- Usa solo cuentas de demostración, nunca datos reales -->
 

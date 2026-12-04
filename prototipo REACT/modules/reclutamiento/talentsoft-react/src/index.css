@@ -16,7 +16,7 @@
     --ts-panel-alt: 248 250 252;
     --ts-line: 226 232 240;
     --ts-bg: 241 245 249;
-    --ts-bg-image: url('/img/wall-light.jpg');
+    --ts-bg-image: url('/Code_Talentsoft/img/wall-light.jpg');
     color-scheme: light;
   }
 
@@ -28,7 +28,7 @@
     --ts-panel-alt: 15 18 26;
     --ts-line: 51 65 85;
     --ts-bg: 10 12 16;
-    --ts-bg-image: url('/img/wall.jpg');
+    --ts-bg-image: url('/Code_Talentsoft/img/wall.jpg');
     color-scheme: dark;
   }
 
