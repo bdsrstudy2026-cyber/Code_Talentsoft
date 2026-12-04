@@ -4,7 +4,7 @@ Sistema web de gestión de talento humano enfocado en reclutamiento, asistencia 
 
 Proyecto académico del SENA (programa Análisis y Desarrollo de Software, ADSO), desarrollado para **Dimon's Style**, una microempresa del sector confección, con el fin de digitalizar su gestión administrativa y de talento humano.
 
-> **Demo:** _(pendiente: enlace de GitHub Pages)_ · **Documentación:** [Docs_TalentSoft](https://github.com/bdsrstudy2026-cyber/Docs_TalentSoft)
+> **Demo:** [https://bdsrstudy2026-cyber.github.io/Code_Talentsoft/](https://bdsrstudy2026-cyber.github.io/Code_Talentsoft/) · **Documentación:** [Docs_TalentSoft](https://github.com/bdsrstudy2026-cyber/Docs_TalentSoft)
 
 ---
 

@@ -54,7 +54,7 @@ export default function Login() {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="flex items-center gap-3 p-6">
-        <img src="/img/logo.png" alt="" className="h-10 w-10 rounded-lg" />
+        <img src={`${import.meta.env.BASE_URL}img/logo.png`} alt="Logo" />
         <span className="text-xl font-bold text-ink">Talentsoft</span>
       </header>
 
