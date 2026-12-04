@@ -4,7 +4,7 @@ Sistema web de gestión de talento humano enfocado en reclutamiento, asistencia 
 
 Proyecto académico del SENA (programa Análisis y Desarrollo de Software, ADSO), desarrollado para **Dimon's Style**, una microempresa del sector confección, con el fin de digitalizar su gestión administrativa y de talento humano.
 
-> **Demo:** _(pendiente: enlace de GitHub Pages)_ · **Documentación:** [Docs_TalentSoft](https://github.com/bdsrstudy2026-cyber/Docs_TalentSoft)
+> **Demo:** [https://bdsrstudy2026-cyber.github.io/Code_Talentsoft/](https://bdsrstudy2026-cyber.github.io/Code_Talentsoft/) · **Documentación:** [Docs_TalentSoft](https://github.com/bdsrstudy2026-cyber/Docs_TalentSoft)
 
 ---
 
@@ -106,11 +106,11 @@ python main.py
 
 | Rol | Usuario | Contraseña |
 | --- | --- | --- |
-| Administrador | _(admin@talentsoft.com)_ | _(Talentsoft2026)_ |
-| Reclutador | _(entrevistador@talentsoft.com)_ | _(Talentsoft2026)_ |
-| Jefe | _(jefe@talentsoft.com)_ | _(Talentsoft2026)_ |
-| Supervisor | _(supervisor@talentsoft.com)_ | _(Talentsoft2026)_ |
-| Operario | _(empleado@talentsoft.com)_ | _(Talentsoft2026)_ |
+| Administrador | _admin@talentsoft.com_ | _Talentsoft2026_ |
+| Reclutador | _entrevistador@talentsoft.com_ | _Talentsoft2026_ |
+| Jefe | _jefe@talentsoft.com_ | _Talentsoft2026_ |
+| Supervisor | _supervisor@talentsoft.com_ | _Talentsoft2026_ |
+| Operario | _empleado@talentsoft.com_ | _Talentsoft2026_ |
 
 <!-- Usa solo cuentas de demostración, nunca datos reales -->
 
