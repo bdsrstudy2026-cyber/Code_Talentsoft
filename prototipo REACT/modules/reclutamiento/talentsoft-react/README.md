@@ -13,7 +13,7 @@ Proyecto académico del SENA (programa Análisis y Desarrollo de Software, ADSO)
 <!-- Sube las imágenes a docs/img/ y reemplaza los nombres -->
 | Login | Dashboard | Pipeline de reclutamiento |
 | --- | --- | --- |
-| ![Login](docs/img/Login.jpg) | ![Dashboard](docs/img/Dashboard_admin.jpg) | ![Pipeline](docs/img/Pipeline_Kanban_de_reclutamiento.jpg) |
+| ![Login](docs/img/Login.JPG) | ![Dashboard](docs/img/Dashboard_admin.JPG) | ![Pipeline](docs/img/Pipeline_Kanban_de_reclutamiento.JPG) |
 
 ---
 
