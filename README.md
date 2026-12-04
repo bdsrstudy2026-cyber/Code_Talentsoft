@@ -10,7 +10,6 @@ Proyecto académico del SENA (programa Análisis y Desarrollo de Software, ADSO)
 
 ## Capturas
 
-<!-- Sube las imágenes a docs/img/ y reemplaza los nombres -->
 | Login | Dashboard | Pipeline de reclutamiento |
 | --- | --- | --- |
 | ![Login](docs/img/login.JPG) | ![Dashboard](docs/img/dashboard.JPG) | ![Pipeline](docs/img/pipeline.JPG) |
@@ -39,9 +38,9 @@ Además incluye login con sesión por roles, dashboard, calendario, reportes con
 | Frontend (actual) | React, JavaScript, CSS (datos simulados con `mockApi`, ver "Estado de la integración") |
 | Prototipo inicial | HTML5, CSS3, JavaScript |
 | Backend | Python (programación orientada a objetos) |
-| Base de datos | SQL relacional (`sql/talentsoftV.sql`) |
+| Base de datos | MySQL 8: 29 tablas, vistas, procedimientos almacenados, triggers y roles (`sql/talentsoftV.sql`) |
 | Control de versiones | Git y GitHub (flujo con ramas y pull requests) |
-| Despliegue | GitHub Pages _(pendiente para React)_ |
+| Despliegue | GitHub Pages |
 
 ---
 
@@ -50,12 +49,13 @@ Además incluye login con sesión por roles, dashboard, calendario, reportes con
 ```
 Code_Talentsoft/
 ├── prototipo HTML/      # Prototipo funcional en HTML, CSS y JS (+ Backend/ en Python)
-├── prototipo REACT/     # Aplicación en React (carpeta modules/ con cada módulo)
+├── prototipo REACT/     # Aplicación en React
+│   └── modules/reclutamiento/talentsoft-react/   # Proyecto React (package.json, src/)
 ├── sql/                 # Scripts de la base de datos (talentsoftV.sql)
 └── README.md
 ```
 
-> **Nota:** el prototipo HTML se conserva como referencia del diseño. La aplicación vigente es la de `prototipo REACT/`.
+> **Nota:** el prototipo HTML se conserva como referencia del diseño. La aplicación vigente es la de `prototipo REACT/modules/reclutamiento/talentsoft-react/`.
 
 ---
 
@@ -63,12 +63,12 @@ Code_Talentsoft/
 
 | Parte | Estado |
 | --- | --- |
-| Interfaz en React (login, roles, módulos) | Implementada |
+| Interfaz en React (login, roles, módulos) | Implementada y desplegada en GitHub Pages |
 | Datos del frontend | Simulados en memoria (`services/mockApi.js`, `data/`) |
-| Esquema SQL | Diseñado en `sql/talentsoftV.sql` |
-| Backend en Python | Desarrollado, pendiente de conectar con el frontend <!-- COMPLETAR: confirma si ya está conectado --> |
+| Esquema SQL | Diseñado e implementado en `sql/talentsoftV.sql` |
+| Backend en Python | Desarrollado, aún no conectado al frontend |
 
-La siguiente fase es reemplazar los datos simulados por llamadas al backend y a la base de datos.
+La siguiente fase es reemplazar los datos simulados por llamadas al backend y a la base de datos. Nota: el esquema SQL define 4 roles (jefe, administrador, empleado, entrevistador) y el frontend usa 5 (administrador, reclutador, jefe de planta, supervisor, operario); se unificarán al conectar ambas partes.
 
 ---
 
@@ -80,16 +80,20 @@ La siguiente fase es reemplazar los datos simulados por llamadas al backend y a 
 cd "prototipo REACT/modules/reclutamiento/talentsoft-react"
 npm install
 npm run dev
-## Abre en tu navegador la dirección local que muestra la terminal, 
-## por ejemplo http://localhost:5173/.
 ```
+
+Abre en tu navegador la dirección local que muestra la terminal, por ejemplo `http://localhost:5173/`.
 
 ### Base de datos
 
-1. Crea una base de datos vacía en tu motor SQL.
-2. Ejecuta el script `sql/talentsoftV.sql`.
+Requiere **MySQL 8** (se probó con MySQL Workbench).
 
-<!-- COMPLETAR: motor usado (MySQL, PostgreSQL, SQLite...) y número de tablas -->
+1. Abre `sql/talentsoftV.sql` en MySQL Workbench.
+2. Ejecútalo completo con el usuario `root`. El script crea los usuarios y roles del módulo de procesos administrativos.
+
+> **Advertencia:** el script elimina y vuelve a crear la base de datos `TalentSoft_Taller`. No lo ejecutes sobre una base con datos que quieras conservar.
+
+El script se organiza por módulos, en este orden: registrar personal, procesos administrativos, reclutamiento y selección, y bienestar laboral. Incluye 12 tablas de catálogo y 17 tablas del modelo, datos de prueba sintéticos, vistas, procedimientos almacenados, triggers, permisos por rol y las contraseñas guardadas con hash SHA2-256.
 
 ### Backend (Python)
 
@@ -98,21 +102,23 @@ cd "prototipo HTML/Backend"
 python main.py
 ```
 
-<!-- COMPLETAR: archivo de entrada, versión de Python y dependencias -->
+<!-- VERIFICAR: confirma que main.py es el archivo de entrada real y agrega la versión de Python y las dependencias -->
 
 ---
 
 ## Roles y cuentas de prueba
 
-| Rol | Usuario | Contraseña |
-| --- | --- | --- |
-| Administrador | _admin@talentsoft.com_ | _Talentsoft2026_ |
-| Reclutador | _entrevistador@talentsoft.com_ | _Talentsoft2026_ |
-| Jefe | _jefe@talentsoft.com_ | _Talentsoft2026_ |
-| Supervisor | _supervisor@talentsoft.com_ | _Talentsoft2026_ |
-| Operario | _empleado@talentsoft.com_ | _Talentsoft2026_ |
+La contraseña de todas las cuentas demo es `Talentsoft2026`.
 
-<!-- Usa solo cuentas de demostración, nunca datos reales -->
+| Rol | Usuario |
+| --- | --- |
+| Administrador | `admin@talentsoft.com` |
+| Reclutador | `entrevistador@talentsoft.com` |
+| Jefe de Planta | `jefe@talentsoft.com` |
+| Supervisor | `supervisor@talentsoft.com` |
+| Operario | `empleado@talentsoft.com` |
+
+Son cuentas de demostración con datos simulados; no contienen información real.
 
 ---
 
