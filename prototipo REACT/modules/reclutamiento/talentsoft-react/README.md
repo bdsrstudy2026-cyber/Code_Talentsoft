@@ -10,10 +10,17 @@ Proyecto académico del SENA (programa Análisis y Desarrollo de Software, ADSO)
 
 ## Capturas
 
-<!-- Sube las imágenes a docs/img/ y reemplaza los nombres -->
 | Login | Dashboard | Pipeline de reclutamiento |
 | --- | --- | --- |
-| ![Login](docs/img/Login.JPG) | ![Dashboard](docs/img/Dashboard_admin.JPG) | ![Pipeline](docs/img/Pipeline_Kanban_de_reclutamiento.JPG) |
+| ![Login](docs/img/login.JPG) | ![Dashboard](docs/img/dashboard.JPG) | ![Pipeline](docs/img/pipeline.JPG) |
+
+| Vacantes | Banco de candidatos | Evaluación técnica |
+| --- | --- | --- |
+| ![Vacantes](docs/img/Vacantes.JPG) | ![Banco de candidatos](docs/img/Banco_candidatos.JPG) | ![Evaluación técnica](docs/img/Evaluacion_tecnica.JPG) |
+
+| Historial del proceso | Reportes | Modo claro / oscuro |
+| --- | --- | --- |
+| ![Historial](docs/img/Historial_proceso.JPG) | ![Reportes](docs/img/Reportes.JPG) | ![Modo claro](docs/img/Mod_claro.JPG) ![Modo oscuro](docs/img/Mod_oscuro.JPG) |
 
 ---
 
