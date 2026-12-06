@@ -105,13 +105,7 @@ El script se organiza por módulos, en este orden: registrar personal, procesos 
 
 ### Backend (Python)
 
-```bash
-cd "prototipo HTML/Backend"
-python main.py
-```
-
-<!-- VERIFICAR: confirma que main.py es el archivo de entrada real y agrega la versión de Python y las dependencias -->
-
+El backend está escrito en Python con programación orientada a objetos y está en `prototipo HTML/Backend`. Por ahora trabaja con datos sintéticos y aún no está conectado al frontend. Sus instrucciones de ejecución se documentarán cuando se integre con la base de datos.
 ---
 
 ## Roles y cuentas de prueba
