@@ -1,0 +1,89 @@
+/* =========================================================
+   Cuadro de confirmación (reemplaza al window.confirm del navegador).
+   Centrado en pantalla, con el fondo difuminado.
+   Usa los tokens de tema (--ts-*) → sirve en modo claro y oscuro.
+   ========================================================= */
+.bs-confirm-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 5000; /* por encima de los modales de cada módulo */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    animation: bs-confirm-fade 0.15s ease-out;
+}
+
+.bs-confirm-box {
+    width: min(420px, 100%);
+    padding: 24px;
+    border-radius: 14px;
+    border: 1px solid rgb(var(--ts-line));
+    background: rgb(var(--ts-panel));
+    color: rgb(var(--ts-ink));
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    font-family: 'Poppins', sans-serif;
+    animation: bs-confirm-pop 0.18s ease-out;
+}
+
+.bs-confirm-text {
+    margin: 0 0 22px;
+    font-size: 15px;
+    line-height: 1.55;
+    white-space: pre-line; /* respeta los saltos de línea del mensaje */
+}
+
+.bs-confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.bs-confirm-actions button {
+    min-width: 96px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.bs-confirm-actions .bs-confirm-cancel {
+    background: transparent;
+    border-color: rgb(var(--ts-line));
+    color: rgb(var(--ts-ink));
+}
+
+.bs-confirm-actions .bs-confirm-cancel:hover {
+    background: rgb(var(--ts-ink) / 0.08);
+}
+
+.bs-confirm-actions .bs-confirm-accept {
+    background: #ff5722;
+    color: #fff;
+}
+
+.bs-confirm-actions .bs-confirm-accept:hover {
+    background: #e64a19;
+}
+
+.bs-confirm-actions button:focus-visible {
+    outline: 2px solid #ff5722;
+    outline-offset: 2px;
+}
+
+@keyframes bs-confirm-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes bs-confirm-pop {
+    from { opacity: 0; transform: scale(0.95); }
+    to   { opacity: 1; transform: scale(1); }
+}

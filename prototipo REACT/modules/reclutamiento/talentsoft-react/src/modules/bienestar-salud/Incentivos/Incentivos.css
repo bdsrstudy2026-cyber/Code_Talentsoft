@@ -1,55 +1,82 @@
-/* ============= INCENTIVOS ============= */
+/* Puente de variables: el CSS original usaba las variables del style.css del
+   prototipo HTML. Aquí se enlazan con los tokens de tema de tu React (--ts-*),
+   así el módulo cambia solo entre modo claro / oscuro. */
+.incentivos-page {
+    --color-texto: rgb(var(--ts-ink));
+    --color-texto-suave: rgb(var(--ts-muted));
+    --bg-panel: rgb(var(--ts-panel));
+    --bg-panel-alt: rgb(var(--ts-panel-alt));
+    --border-panel: rgb(var(--ts-line));
+    --color-primario: #ff5722;
+    --color-primario-hover: #e64a19;
+    --color-hover: rgb(var(--ts-ink) / 0.08);
+    --radius-sm: 8px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    font-family: 'Poppins', sans-serif;
+}
 
-.inc-page {
+/* Los íconos ahora son SVG de lucide-react: miden lo mismo que el font-size del contenedor
+   (igual que pasaba con los íconos de Boxicons). */
+.incentivos-page svg.lucide {
+    display: inline-block; /* Tailwind pone svg en block y apilaba el ícono sobre el texto */
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+    vertical-align: -0.125em;
+}
+
+/* Tailwind (preflight) quita el peso y tamaño por defecto de los títulos; se restauran aquí
+   con baja especificidad para que las reglas propias del módulo sigan mandando. */
+.incentivos-page h1,
+.incentivos-page h2,
+.incentivos-page h3,
+.incentivos-page h4 {
+    font-weight: 600;
+}
+.incentivos-page a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* =====================================================
+   INCENTIVOS
+===================================================== */
+
+.incentivos-page .inc-page {
     width: 100%;
     max-width: 1000px;
     margin: 0 auto;
     color: white;
 }
 
-.page-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 20px;
+.incentivos-page .page-header {
     margin-bottom: 18px;
 }
 
-.page-kicker {
-    display: block;
-    color: var(--color-primario);
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    font-weight: 600;
-    margin-bottom: 4px;
-}
-
-.page-header h1 {
+.incentivos-page .page-header h1 {
     font-size: 32px;
-    margin: 0 0 5px;
+    margin-bottom: 5px;
     color: var(--color-texto);
 }
 
-.page-header p,
-.section-title p,
-.form-heading p {
+.incentivos-page .page-header p,
+.incentivos-page .section-title p,
+.incentivos-page .form-heading p {
     color: var(--color-texto-suave);
     font-size: 14px;
-    margin: 0;
 }
 
-.back-btn,
-.back-link,
-.view-btn,
-.confirm-btn,
-.admin-toggle,
-.secondary-btn {
+.incentivos-page .back-btn,
+.incentivos-page .back-link,
+.incentivos-page .view-btn,
+.incentivos-page .confirm-btn {
     font-family: 'Poppins', sans-serif;
     cursor: pointer;
 }
 
-.back-btn,
-.back-link {
+.incentivos-page .back-btn,
+.incentivos-page .back-link {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -61,12 +88,12 @@
     font-size: 14px;
 }
 
-.back-btn:hover,
-.back-link:hover {
+.incentivos-page .back-btn:hover,
+.incentivos-page .back-link:hover {
     color: var(--color-primario);
 }
 
-.section-title {
+.incentivos-page .section-title {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -74,28 +101,28 @@
     margin-bottom: 18px;
 }
 
-.section-title h2 {
+.incentivos-page .section-title h2 {
     color: var(--color-texto);
     font-size: 23px;
-    margin: 0 0 4px;
+    margin-bottom: 4px;
 }
 
-.count-badge {
+.incentivos-page .count-badge {
     padding: 7px 12px;
     border-radius: 20px;
     background: var(--bg-panel);
     border: 1px solid var(--border-panel);
-    color: var(--border-panel);
+    color: var(--color-texto);
     font-size: 13px;
     white-space: nowrap;
 }
 
-.incentivos-list {
+.incentivos-page .incentivos-list {
     display: grid;
     gap: 15px;
 }
 
-.incentivo-card {
+.incentivos-page .incentivo-card {
     display: grid;
     grid-template-columns: auto 1fr auto;
     align-items: center;
@@ -107,13 +134,13 @@
     transition: .25s;
 }
 
-.incentivo-card:hover {
+.incentivos-page .incentivo-card:hover {
     border-color: var(--color-primario);
     transform: translateY(-2px);
 }
 
-.card-icon,
-.detail-icon {
+.incentivos-page .card-icon,
+.incentivos-page .detail-icon {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -126,31 +153,30 @@
     font-size: 25px;
 }
 
-.card-top {
+.incentivos-page .card-top {
     display: flex;
     align-items: center;
     gap: 10px;
     margin-bottom: 5px;
 }
 
-.card-content h3 {
+.incentivos-page .card-content h3 {
     color: var(--color-texto);
     font-size: 16px;
-    margin: 0;
 }
 
-.card-content p {
-    color: var(--border-panel);
+.incentivos-page .card-content p {
+    color: var(--color-texto-suave);
     font-size: 13px;
-    margin: 0 0 6px;
+    margin-bottom: 6px;
 }
 
-.card-content small {
+.incentivos-page .card-content small {
     color: var(--color-texto-suave);
     font-size: 12px;
 }
 
-.status {
+.incentivos-page .status {
     display: inline-flex;
     align-items: center;
     padding: 4px 9px;
@@ -159,17 +185,17 @@
     white-space: nowrap;
 }
 
-.status.pending {
+.incentivos-page .status.pending {
     background: rgba(245, 158, 11, .13);
     color: #fbbf24;
 }
 
-.status.confirmed {
+.incentivos-page .status.confirmed {
     background: rgba(34, 197, 94, .13);
     color: #4ade80;
 }
 
-.view-btn {
+.incentivos-page .view-btn {
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -180,31 +206,27 @@
     white-space: nowrap;
 }
 
-.view-btn:hover {
+.incentivos-page .view-btn:hover {
     text-decoration: underline;
 }
 
-.hidden {
-    display: none !important;
+.incentivos-page .detail-section {
+    animation: incentivos-page-showDetail .2s ease;
 }
 
-.detail-section {
-    animation: showDetail .2s ease;
-}
-
-@keyframes showDetail {
+@keyframes incentivos-page-showDetail {
     from { opacity: 0; transform: translateY(5px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
-.detail-card {
+.incentivos-page .detail-card {
     background: var(--bg-panel);
     border: 1px solid var(--border-panel);
     border-radius: 14px;
     padding: 25px;
 }
 
-.detail-heading {
+.incentivos-page .detail-heading {
     display: flex;
     align-items: center;
     gap: 15px;
@@ -212,92 +234,90 @@
     border-bottom: 1px solid var(--border-panel);
 }
 
-.detail-heading > .status {
+.incentivos-page .detail-heading > .status {
     margin-left: auto;
 }
 
-.detail-label {
+.incentivos-page .detail-label {
     color: var(--color-primario);
     font-size: 11px;
     letter-spacing: 1px;
     font-weight: 600;
 }
 
-.detail-heading h2 {
+.incentivos-page .detail-heading h2 {
     color: var(--color-texto);
     font-size: 22px;
-    margin: 3px 0 0;
+    margin-top: 3px;
 }
 
-.detail-grid {
+.incentivos-page .detail-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 12px;
     margin: 22px 0;
 }
 
-.info-box,
-.reason-box {
+.incentivos-page .info-box,
+.incentivos-page .reason-box {
     background: var(--bg-panel-alt);
     border: 1px solid var(--border-panel);
     border-radius: 10px;
     padding: 14px;
 }
 
-.info-box span {
+.incentivos-page .info-box span {
     display: block;
     color: var(--color-texto-suave);
     font-size: 11px;
     margin-bottom: 5px;
 }
 
-.info-box strong {
-    color: var(--border-panel);
+.incentivos-page .info-box strong {
+    color: var(--color-texto);
     font-size: 13px;
 }
 
-.reason-box {
+.incentivos-page .reason-box {
     margin-bottom: 25px;
 }
 
-.reason-box h3,
-.form-heading h3 {
+.incentivos-page .reason-box h3,
+.incentivos-page .form-heading h3 {
     color: var(--color-texto);
     font-size: 17px;
-    margin: 0 0 6px;
+    margin-bottom: 6px;
 }
 
-.reason-box p {
-    color: var(--border-panel);
+.incentivos-page .reason-box p {
+    color: var(--color-texto-suave);
     font-size: 14px;
     line-height: 1.6;
-    margin: 0;
 }
 
-.confirmation-form {
+.incentivos-page .confirmation-form {
     padding-top: 5px;
 }
 
-.form-heading {
+.incentivos-page .form-heading {
     margin-bottom: 18px;
 }
 
-.confirmation-form label {
+.incentivos-page .confirmation-form label {
     display: block;
-    color: var(--border-panel);
+    color: var(--color-texto);
     font-size: 13px;
     margin-bottom: 7px;
 }
 
-.confirmation-form textarea,
-.confirmation-form input[type="text"],
-.confirmation-form input[type="file"],
-.confirmation-form select {
+.incentivos-page .confirmation-form textarea,
+.incentivos-page .confirmation-form input[type="text"],
+.incentivos-page .confirmation-form input[type="file"] {
     width: 100%;
     box-sizing: border-box;
     font-family: 'Poppins', sans-serif;
     font-size: 13px;
-    color: var(--border-panel);
+    color: var(--color-texto);
     background: var(--bg-panel-alt);
     border: 1px solid var(--border-panel);
     border-radius: 9px;
@@ -305,32 +325,31 @@
     outline: none;
 }
 
-.confirmation-form textarea {
+.incentivos-page .confirmation-form textarea {
     resize: vertical;
     min-height: 110px;
     margin-bottom: 18px;
 }
 
-.confirmation-form textarea:focus,
-.confirmation-form input:focus,
-.confirmation-form select:focus {
+.incentivos-page .confirmation-form textarea:focus,
+.incentivos-page .confirmation-form input:focus {
     border-color: var(--color-primario);
 }
 
-.form-row {
+.incentivos-page .form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 15px;
 }
 
-.form-group small {
+.incentivos-page .form-group small {
     display: block;
     color: var(--color-texto-suave);
     font-size: 11px;
     margin-top: 5px;
 }
 
-.confirm-btn {
+.incentivos-page .confirm-btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -344,12 +363,12 @@
     font-weight: 600;
 }
 
-.confirm-btn:hover {
+.incentivos-page .confirm-btn:hover {
     filter: brightness(1.08);
     transform: translateY(-1px);
 }
 
-.firma-preview {
+.incentivos-page .firma-preview {
     margin-top: 12px;
     padding: 10px;
     border: 1px dashed var(--border-panel);
@@ -358,7 +377,7 @@
     min-height: 70px;
 }
 
-.firma-preview img {
+.incentivos-page .firma-preview img {
     display: block;
     max-width: 100%;
     max-height: 90px;
@@ -366,7 +385,7 @@
     object-fit: contain;
 }
 
-.confirmation-result {
+.incentivos-page .confirmation-result {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -377,7 +396,7 @@
     border: 1px solid rgba(34, 197, 94, .3);
 }
 
-.result-icon {
+.incentivos-page .result-icon {
     width: 38px;
     height: 38px;
     border-radius: 50%;
@@ -387,103 +406,102 @@
     background: #22c55e;
     color: white;
     font-size: 20px;
-    flex-shrink: 0;
 }
 
-.confirmation-result h3 {
+.incentivos-page .confirmation-result h3 {
     color: #4ade80;
     font-size: 15px;
-    margin: 0;
 }
 
-.confirmation-result p {
+.incentivos-page .confirmation-result p {
     color: var(--color-texto-suave);
     font-size: 12px;
-    margin: 2px 0 0;
+    margin-top: 2px;
 }
 
 /* MODO CLARO */
-.light-mode .count-badge,
-.light-mode .incentivo-card,
-.light-mode .detail-card {
+
+:root:not(.dark) .incentivos-page .count-badge,
+:root:not(.dark) .incentivos-page .incentivo-card,
+:root:not(.dark) .incentivos-page .detail-card {
     background: #ffffff;
     border-color: var(--border-panel);
 }
 
-.light-mode .section-title h2,
-.light-mode .card-content h3,
-.light-mode .detail-heading h2,
-.light-mode .reason-box h3,
-.light-mode .form-heading h3 {
+:root:not(.dark) .incentivos-page .section-title h2,
+:root:not(.dark) .incentivos-page .card-content h3,
+:root:not(.dark) .incentivos-page .detail-heading h2,
+:root:not(.dark) .incentivos-page .reason-box h3,
+:root:not(.dark) .incentivos-page .form-heading h3 {
     color: #1c1c1e;
 }
 
-.light-mode .card-content p,
-.light-mode .reason-box p {
-    color: var(--border-panel);
+:root:not(.dark) .incentivos-page .card-content p,
+:root:not(.dark) .incentivos-page .reason-box p {
+    color: var(--color-texto-suave);
 }
 
-.light-mode .info-box,
-.light-mode .reason-box,
-.light-mode .confirmation-form textarea,
-.light-mode .confirmation-form input[type="text"],
-.light-mode .confirmation-form input[type="file"],
-.light-mode .confirmation-form select {
+:root:not(.dark) .incentivos-page .info-box,
+:root:not(.dark) .incentivos-page .reason-box,
+:root:not(.dark) .incentivos-page .confirmation-form textarea,
+:root:not(.dark) .incentivos-page .confirmation-form input[type="text"],
+:root:not(.dark) .incentivos-page .confirmation-form input[type="file"] {
     background: #f8fafc;
     border-color: var(--border-panel);
 }
 
-.light-mode .info-box strong {
-    color: var(--border-panel);
+:root:not(.dark) .incentivos-page .info-box strong {
+    color: var(--color-texto);
 }
 
 /* RESPONSIVE */
+
 @media (max-width: 800px) {
-    .incentivo-card {
+    .incentivos-page .incentivo-card {
         grid-template-columns: auto 1fr;
     }
 
-    .view-btn {
+    .incentivos-page .view-btn {
         grid-column: 2;
         justify-self: start;
     }
 
-    .detail-grid {
+    .incentivos-page .detail-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
 @media (max-width: 600px) {
-    .section-title {
+    .incentivos-page .section-title {
         align-items: flex-start;
         flex-direction: column;
     }
 
-    .incentivo-card {
+    .incentivos-page .incentivo-card {
         grid-template-columns: auto 1fr;
     }
 
-    .card-top {
+    .incentivos-page .card-top {
         align-items: flex-start;
         flex-direction: column;
         gap: 5px;
     }
 
-    .detail-card {
+    .incentivos-page .detail-card {
         padding: 18px;
     }
 
-    .detail-heading {
+    .incentivos-page .detail-heading {
         align-items: flex-start;
         flex-wrap: wrap;
     }
 
-    .detail-heading > .status {
+    .incentivos-page .detail-heading > .status {
         margin-left: 0;
     }
 
-    .detail-grid,
-    .form-row {
+    .incentivos-page .detail-grid,
+.incentivos-page .form-row {
         grid-template-columns: 1fr;
     }
 }
@@ -492,8 +510,24 @@
    ADMINISTRACIÓN DE INCENTIVOS
 ===================================================== */
 
-.admin-toggle,
-.secondary-btn {
+.incentivos-page .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.incentivos-page .page-kicker {
+    display: block;
+    color: var(--color-primario);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.incentivos-page .admin-toggle,
+.incentivos-page .secondary-btn {
     display: inline-flex;
     align-items: center;
     gap: 7px;
@@ -501,18 +535,20 @@
     border-radius: 9px;
     padding: 10px 14px;
     background: var(--bg-panel);
-    color: var(--border-panel);
+    color: var(--color-texto);
+    font-family: 'Poppins', sans-serif;
     font-size: 12px;
+    cursor: pointer;
     white-space: nowrap;
 }
 
-.admin-toggle:hover,
-.secondary-btn:hover {
+.incentivos-page .admin-toggle:hover,
+.incentivos-page .secondary-btn:hover {
     border-color: var(--color-primario);
     color: var(--color-primario);
 }
 
-.admin-header {
+.incentivos-page .admin-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -520,39 +556,38 @@
     margin-bottom: 20px;
 }
 
-.admin-header h2 {
+.incentivos-page .admin-header h2 {
     color: var(--color-texto);
     font-size: 23px;
-    margin: 0 0 4px;
+    margin-bottom: 4px;
 }
 
-.admin-header p {
+.incentivos-page .admin-header p {
     color: var(--color-texto-suave);
     font-size: 13px;
-    margin: 0;
 }
 
-.admin-grid {
+.incentivos-page .admin-grid {
     display: grid;
     grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
     gap: 18px;
 }
 
-.admin-card {
+.incentivos-page .admin-card {
     background: var(--bg-panel);
     border: 1px solid var(--border-panel);
     border-radius: 14px;
     padding: 22px;
 }
 
-.admin-card-title {
+.incentivos-page .admin-card-title {
     display: flex;
     align-items: center;
     gap: 12px;
     margin-bottom: 20px;
 }
 
-.mini-icon {
+.incentivos-page .mini-icon {
     width: 42px;
     height: 42px;
     display: flex;
@@ -562,45 +597,43 @@
     background: rgba(255, 87, 34, .12);
     color: var(--color-primario);
     font-size: 21px;
-    flex-shrink: 0;
 }
 
-.admin-card-title h3 {
+.incentivos-page .admin-card-title h3 {
     color: var(--color-texto);
     font-size: 17px;
-    margin: 0 0 3px;
+    margin-bottom: 3px;
 }
 
-.admin-card-title p {
+.incentivos-page .admin-card-title p {
     color: var(--color-texto-suave);
     font-size: 12px;
-    margin: 0;
 }
 
-.admin-form,
-.admin-form .form-group {
+.incentivos-page .admin-form,
+.incentivos-page .admin-form .form-group {
     display: flex;
     flex-direction: column;
 }
 
-.admin-form {
+.incentivos-page .admin-form {
     gap: 16px;
 }
 
-.admin-form label {
-    color: var(--border-panel);
+.incentivos-page .admin-form label {
+    color: var(--color-texto);
     font-size: 13px;
     margin-bottom: 7px;
 }
 
-.admin-form input,
-.admin-form select,
-.admin-form textarea {
+.incentivos-page .admin-form input,
+.incentivos-page .admin-form select,
+.incentivos-page .admin-form textarea {
     width: 100%;
     box-sizing: border-box;
     font-family: 'Poppins', sans-serif;
     font-size: 13px;
-    color: var(--border-panel);
+    color: var(--color-texto);
     background: var(--bg-panel-alt);
     border: 1px solid var(--border-panel);
     border-radius: 9px;
@@ -608,24 +641,38 @@
     outline: none;
 }
 
-.admin-form textarea {
+.incentivos-page .admin-form textarea {
     resize: vertical;
     min-height: 100px;
 }
 
-.admin-form input:focus,
-.admin-form select:focus,
-.admin-form textarea:focus {
+.incentivos-page .admin-form input:focus,
+.incentivos-page .admin-form select:focus,
+.incentivos-page .admin-form textarea:focus,
+.incentivos-page .confirmation-form select:focus {
     border-color: var(--color-primario);
 }
 
-.admin-form .form-row {
+.incentivos-page .admin-form .form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12px;
 }
 
-.admin-incentivos-list {
+.incentivos-page .confirmation-form select {
+    width: 100%;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    color: var(--color-texto);
+    background: var(--bg-panel-alt);
+    border: 1px solid var(--border-panel);
+    border-radius: 9px;
+    padding: 12px;
+    outline: none;
+}
+
+.incentivos-page .admin-incentivos-list {
     display: grid;
     gap: 10px;
     max-height: 550px;
@@ -633,7 +680,7 @@
     padding-right: 3px;
 }
 
-.admin-incentivo-item {
+.incentivos-page .admin-incentivo-item {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -644,14 +691,14 @@
     background: var(--bg-panel-alt);
 }
 
-.admin-item-main {
+.incentivos-page .admin-item-main {
     display: flex;
     align-items: center;
     gap: 11px;
     min-width: 0;
 }
 
-.admin-item-icon {
+.incentivos-page .admin-item-icon {
     width: 36px;
     height: 36px;
     flex-shrink: 0;
@@ -663,24 +710,23 @@
     color: var(--color-primario);
 }
 
-.admin-item-main h4 {
-    color: var(--border-panel);
+.incentivos-page .admin-item-main h4 {
+    color: var(--color-texto);
     font-size: 13px;
-    margin: 0 0 3px;
+    margin-bottom: 3px;
 }
 
-.admin-item-main p {
+.incentivos-page .admin-item-main p {
     color: var(--color-texto-suave);
     font-size: 11px;
-    margin: 0;
 }
 
-.admin-item-main small {
+.incentivos-page .admin-item-main small {
     color: var(--color-texto-suave);
     font-size: 10px;
 }
 
-.admin-item-actions {
+.incentivos-page .admin-item-actions {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
@@ -688,12 +734,12 @@
     flex-shrink: 0;
 }
 
-.admin-response {
-    animation: showDetail .2s ease;
+.incentivos-page .admin-response {
+    animation: incentivos-page-showDetail .2s ease;
 }
 
-.admin-answer-box,
-.signature-box {
+.incentivos-page .admin-answer-box,
+.incentivos-page .signature-box {
     margin-top: 16px;
     padding: 16px;
     background: var(--bg-panel-alt);
@@ -701,22 +747,21 @@
     border-radius: 10px;
 }
 
-.admin-answer-box h3,
-.signature-box h3 {
+.incentivos-page .admin-answer-box h3,
+.incentivos-page .signature-box h3 {
     color: var(--color-texto);
     font-size: 15px;
-    margin: 0 0 8px;
+    margin-bottom: 8px;
 }
 
-.admin-answer-box p {
-    color: var(--border-panel);
+.incentivos-page .admin-answer-box p {
+    color: var(--color-texto-suave);
     font-size: 13px;
     line-height: 1.6;
     white-space: pre-wrap;
-    margin: 0;
 }
 
-.signature-display {
+.incentivos-page .signature-display {
     min-height: 100px;
     display: flex;
     align-items: center;
@@ -728,13 +773,13 @@
     font-size: 12px;
 }
 
-.signature-display img {
+.incentivos-page .signature-display img {
     max-width: 100%;
     max-height: 130px;
     object-fit: contain;
 }
 
-.empty-state {
+.incentivos-page .empty-state {
     text-align: center;
     padding: 55px 20px;
     background: var(--bg-panel);
@@ -742,79 +787,94 @@
     border-radius: 12px;
 }
 
-.empty-state i {
+.incentivos-page .empty-state svg {
     display: block;
     color: var(--color-texto-suave);
     font-size: 40px;
     margin-bottom: 10px;
 }
 
-.empty-state h3 {
+.incentivos-page .empty-state h3 {
     color: var(--color-texto);
     font-size: 16px;
-    margin: 0 0 5px;
+    margin-bottom: 5px;
 }
 
-.empty-state p {
+.incentivos-page .empty-state p {
     color: var(--color-texto-suave);
     font-size: 12px;
-    margin: 0;
 }
 
-.empty-state.compact {
+.incentivos-page .empty-state.compact {
     padding: 30px 15px;
     background: transparent;
     border: 0;
 }
 
 /* MODO CLARO */
-.light-mode .admin-toggle,
-.light-mode .secondary-btn,
-.light-mode .admin-card,
-.light-mode .empty-state {
+
+:root:not(.dark) .incentivos-page .admin-toggle,
+:root:not(.dark) .incentivos-page .secondary-btn,
+:root:not(.dark) .incentivos-page .admin-card,
+:root:not(.dark) .incentivos-page .empty-state {
     background: #ffffff;
     border-color: var(--border-panel);
 }
 
-.light-mode .admin-form input,
-.light-mode .admin-form select,
-.light-mode .admin-form textarea,
-.light-mode .admin-incentivo-item,
-.light-mode .admin-answer-box,
-.light-mode .signature-box {
+:root:not(.dark) .incentivos-page .admin-form input,
+:root:not(.dark) .incentivos-page .admin-form select,
+:root:not(.dark) .incentivos-page .admin-form textarea,
+:root:not(.dark) .incentivos-page .confirmation-form select,
+:root:not(.dark) .incentivos-page .admin-incentivo-item,
+:root:not(.dark) .incentivos-page .admin-answer-box,
+:root:not(.dark) .incentivos-page .signature-box {
     background: #f8fafc;
     border-color: var(--border-panel);
 }
 
-.light-mode .admin-item-main h4,
-.light-mode .admin-answer-box p {
-    color: var(--border-panel);
+:root:not(.dark) .incentivos-page .admin-item-main h4,
+:root:not(.dark) .incentivos-page .admin-answer-box p {
+    color: var(--color-texto-suave);
 }
 
 @media (max-width: 900px) {
-    .admin-grid {
+    .incentivos-page .admin-grid {
         grid-template-columns: 1fr;
     }
 }
 
 @media (max-width: 600px) {
-    .page-header,
-    .admin-header {
+    .incentivos-page .page-header,
+.incentivos-page .admin-header {
         flex-direction: column;
         align-items: flex-start;
     }
 
-    .admin-form .form-row {
+    .incentivos-page .admin-form .form-row {
         grid-template-columns: 1fr;
     }
 
-    .admin-incentivo-item {
+    .incentivos-page .admin-incentivo-item {
         align-items: flex-start;
         flex-direction: column;
     }
 
-    .admin-item-actions {
+    .incentivos-page .admin-item-actions {
         width: 100%;
         align-items: flex-start;
     }
+}
+
+/* [ROL: Solo Admin] botones Ver / Editar / Eliminar de cada incentivo enviado */
+.incentivos-page .admin-item-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+/* Opciones de las listas desplegables legibles sobre el fondo del tema */
+.incentivos-page select option {
+    color: rgb(var(--ts-ink)); /* blanco en modo oscuro, oscuro en modo claro */
+    background: rgb(var(--ts-panel));
 }

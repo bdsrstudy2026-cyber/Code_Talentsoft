@@ -19,7 +19,6 @@ import { PERMISSIONS as P } from './config/roles';
 
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
-import Usuario from './pages/Usuario';
 import ModulePlaceholder from './pages/ModulePlaceholder';
 import NotFound from './pages/NotFound';
 import Vacantes from './pages/recruitment/Vacantes';
@@ -28,8 +27,13 @@ import BancoCandidatos from './pages/recruitment/BancoCandidatos';
 import EvaluacionTecnica from './pages/recruitment/EvaluacionTecnica';
 import HistorialProceso from './pages/recruitment/HistorialProceso';
 import Asistencia from './modules/procesos-administrativos/Asistencia';
-import Configuracion from './modules/registrar-personal/configuracion/Configuracion';
+import Calendario from './modules/Bienestar-salud/Calendario/Calendario';
+import Usuarios from './modules/usuarios/Usuarios';
+import Capacitacion from './modules/Bienestar-salud/Capacitacion/Capacitacion';
+import Incentivos from './modules/Bienestar-salud/Incentivos/Incentivos';
+import Salud from './modules/Bienestar-salud/Salud/Salud';
 import Reportes from './modules/reportes/Reportes';
+import Configuracion from './modules/registrar-personal/configuracion/Configuracion';
 
 export default function App() {
   return (
@@ -43,11 +47,15 @@ export default function App() {
             <Route index element={<Dashboard />} />
           </Route>
 
+          {/* Usuario: perfil + accesos a Capacitación, Salud e Incentivos */}
           <Route element={<RequirePermission permission={P.PROFILE_VIEW} />}>
-            <Route path="usuario" element={<Usuario />} />
+            <Route path="usuario" element={<Usuarios />} />
+            <Route path="usuario/capacitacion" element={<Capacitacion />} />
+            <Route path="usuario/salud" element={<Salud />} />
+            <Route path="usuario/incentivos" element={<Incentivos />} />
           </Route>
 
-          {/* Asistencia (procesos-administrativos) */}
+          {/* Asistencia */}
           <Route element={<RequirePermission permission={P.ATTENDANCE_VIEW} />}>
             <Route path="asistencia" element={<Asistencia />} />
           </Route>
@@ -57,13 +65,9 @@ export default function App() {
           </Route>
 
           <Route element={<RequirePermission permission={P.EVENTS_VIEW} />}>
-            <Route
-              path="eventos"
-              element={<ModulePlaceholder title="Eventos" description="Calendario de eventos institucionales." />}
-            />
+            <Route path="eventos" element={<Calendario />} />
           </Route>
 
-          {/* Configuración (registrar-personal) */}
           <Route element={<RequirePermission permission={P.SETTINGS_MANAGE} />}>
             <Route path="configuracion" element={<Configuracion />} />
           </Route>

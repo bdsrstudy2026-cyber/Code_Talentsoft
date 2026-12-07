@@ -1,56 +1,131 @@
-import React, { useState, useEffect } from 'react';
+/* =========================================================
+   Capacitación — conversión de capacitacion.html + capacitacion.js
+
+   Cuatro secciones: Videos · Documentos · En vivo · Evaluación.
+
+   PERMISOS:
+     - Administrador y Reclutador → crean, editan y eliminan contenido.
+     - Demás roles                → solo ven y abren el contenido.
+   Cada una guarda su contenido en localStorage con las mismas
+   llaves del prototipo (capacitacionVideos, capacitacionDocumentos,
+   capacitacionEnVivo, capacitacionEvaluaciones).
+   ========================================================= */
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Pencil,
+  Play,
+  Plus,
+  Radio,
+  SquarePen,
+  Trash2,
+  Video,
+  FileText,
+} from 'lucide-react';
+import { usePermisoEscritura } from '../permisos';
+import { useConfirmar } from '../ConfirmDialog';
 import './Capacitacion.css';
 
 const STORAGE_KEYS = {
   videos: 'capacitacionVideos',
   documentos: 'capacitacionDocumentos',
   envivo: 'capacitacionEnVivo',
-  evaluacion: 'capacitacionEvaluaciones'
+  evaluacion: 'capacitacionEvaluaciones',
 };
-
-const OPCIONES_CAPACITACION = [
-  {
-    id: 'videos',
-    iconoClass: 'bx-video',
-    titulo: 'Videos',
-    descripcion: 'Consulta los videos de capacitación disponibles.'
-  },
-  {
-    id: 'documentos',
-    iconoClass: 'bx-file',
-    titulo: 'Documentos',
-    descripcion: 'Accede a manuales y documentos de apoyo.'
-  },
-  {
-    id: 'envivo',
-    iconoClass: 'bx-broadcast',
-    titulo: 'En Vivo',
-    descripcion: 'Consulta y participa en las capacitaciones en vivo.'
-  },
-  {
-    id: 'evaluacion',
-    iconoClass: 'bx-edit-alt',
-    titulo: 'Evaluación',
-    descripcion: 'Realiza la evaluación de los contenidos aprendidos.'
-  }
-];
 
 const SECCIONES = {
   videos: { icono: '🎥', nombre: 'Videos' },
   documentos: { icono: '📄', nombre: 'Documentos' },
-  envivo: { icono: '🔴', nombre: 'En Vivo' }
+  envivo: { icono: '🔴', nombre: 'En Vivo' },
 };
+
+const TITULOS_MODAL = {
+  videos: ['Agregar video', 'Editar video'],
+  documentos: ['Agregar documento', 'Editar documento'],
+  envivo: ['Agregar sesión en vivo', 'Editar sesión en vivo'],
+  evaluacion: ['Publicar nueva evaluación', 'Editar evaluación'],
+};
+
+const OPCIONES = [
+  { id: 'videos', Icon: Video, titulo: 'Videos', texto: 'Consulta los videos de capacitación disponibles.' },
+  { id: 'documentos', Icon: FileText, titulo: 'Documentos', texto: 'Accede a manuales y documentos de apoyo.' },
+  { id: 'envivo', Icon: Radio, titulo: 'En Vivo', texto: 'Consulta y participa en las capacitaciones en vivo.' },
+  { id: 'evaluacion', Icon: SquarePen, titulo: 'Evaluación', texto: 'Realiza la evaluación de los contenidos aprendidos.' },
+];
 
 const HOURS_12 = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'];
 const MINUTES_60 = Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0'));
 
+const EMPTY_FORM = { titulo: '', descripcion: '', fecha: '', hour: '', minute: '', ampm: '', enlace: '' };
+
+/* ---------------------------------------------------------------
+   [NUEVO] Contenido de ejemplo: se carga SOLO la primera vez (cuando aún
+   no existe la llave en localStorage) para que ninguna sección aparezca
+   vacía. Reemplázalo desde la interfaz (Admin / Reclutador) o aquí.
+   --------------------------------------------------------------- */
+const CONTENIDO_INICIAL = {
+  videos: [
+    {
+      id: 'demo-video-1',
+      titulo: 'Inducción a la empresa',
+      descripcion: 'Conoce la misión, la visión y los valores de la organización.',
+      enlace: 'https://example.com/capacitacion/induccion',
+    },
+    {
+      id: 'demo-video-2',
+      titulo: 'Seguridad y salud en el trabajo',
+      descripcion: 'Normas básicas de seguridad y uso de elementos de protección personal.',
+      enlace: 'https://example.com/capacitacion/sst',
+    },
+  ],
+  documentos: [
+    {
+      id: 'demo-doc-1',
+      titulo: 'Manual del colaborador',
+      descripcion: 'Políticas, beneficios y canales de comunicación internos.',
+      enlace: 'https://example.com/capacitacion/manual-colaborador.pdf',
+    },
+    {
+      id: 'demo-doc-2',
+      titulo: 'Reglamento interno de trabajo',
+      descripcion: 'Derechos, deberes y procedimientos del personal.',
+      enlace: 'https://example.com/capacitacion/reglamento.pdf',
+    },
+  ],
+  envivo: [
+    {
+      id: 'demo-vivo-1',
+      titulo: 'Taller de pausas activas',
+      descripcion: 'Sesión práctica en vivo con el equipo de salud ocupacional.',
+      fecha: '2026-12-15',
+      hora: '09:00 AM',
+      enlace: 'https://example.com/capacitacion/en-vivo',
+    },
+  ],
+  evaluacion: [
+    {
+      id: 'demo-eval-1',
+      enlace: 'https://example.com/capacitacion/evaluacion',
+      fecha: '2026-08-01T12:00:00.000Z',
+    },
+  ],
+};
+
+/* ---------------------------------------------------------------
+   Almacenamiento
+   --------------------------------------------------------------- */
 function loadItems(type) {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS[type]);
-    return raw ? JSON.parse(raw) : [];
+    if (raw !== null) return JSON.parse(raw);
+    // [NUEVO] Primera carga: se siembra el contenido de ejemplo
+    localStorage.setItem(STORAGE_KEYS[type], JSON.stringify(CONTENIDO_INICIAL[type]));
+    return CONTENIDO_INICIAL[type];
   } catch (error) {
     console.error('No se pudieron leer los datos guardados:', error);
-    return [];
+    return CONTENIDO_INICIAL[type] ?? [];
   }
 }
 
@@ -62,16 +137,13 @@ function saveItems(type, items) {
   }
 }
 
+/* ---------------------------------------------------------------
+   Utilidades
+   --------------------------------------------------------------- */
 function parseTime12(time = '') {
   const raw = String(time).trim();
   let m = raw.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
-  if (m) {
-    return {
-      hour: String(Number(m[1])).padStart(2, '0'),
-      minute: m[2],
-      ampm: m[3].toUpperCase()
-    };
-  }
+  if (m) return { hour: String(Number(m[1])).padStart(2, '0'), minute: m[2], ampm: m[3].toUpperCase() };
   m = raw.match(/^(\d{1,2}):(\d{2})$/);
   if (m) {
     let h = Number(m[1]);
@@ -87,6 +159,20 @@ function formatTime12(time = '') {
   return t.hour && t.minute && t.ampm ? `${t.hour}:${t.minute} ${t.ampm}` : time || '';
 }
 
+function formatearFecha(iso) {
+  return new Date(iso).toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' });
+}
+
+/** Solo permite enlaces http(s); cualquier otro esquema (p. ej. javascript:) se descarta. */
+function safeHref(url = '') {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? url : '#';
+  } catch {
+    return '#';
+  }
+}
+
 function getYouTubeThumbnail(url) {
   try {
     const parsed = new URL(url);
@@ -96,12 +182,8 @@ function getYouTubeThumbnail(url) {
       id = parsed.pathname.replace('/', '').split('/')[0];
     } else if (parsed.hostname.includes('youtube.com')) {
       id = parsed.searchParams.get('v') || '';
-      if (!id && parsed.pathname.includes('/shorts/')) {
-        id = parsed.pathname.split('/shorts/')[1].split('/')[0];
-      }
-      if (!id && parsed.pathname.includes('/embed/')) {
-        id = parsed.pathname.split('/embed/')[1].split('/')[0];
-      }
+      if (!id && parsed.pathname.includes('/shorts/')) id = parsed.pathname.split('/shorts/')[1].split('/')[0];
+      if (!id && parsed.pathname.includes('/embed/')) id = parsed.pathname.split('/embed/')[1].split('/')[0];
     }
 
     return id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : null;
@@ -110,202 +192,151 @@ function getYouTubeThumbnail(url) {
   }
 }
 
-function formatearFecha(iso) {
-  const fecha = new Date(iso);
-  return fecha.toLocaleDateString('es-ES', {
-    day: '2-digit',
-    month: 'long',
-    year: 'numeric'
-  });
+/** Ejecuta `onEscape` al pulsar Esc mientras `activo` sea true. */
+function useEscape(activo, onEscape) {
+  useEffect(() => {
+    if (!activo) return undefined;
+    const onKeyDown = (e) => e.key === 'Escape' && onEscape();
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [activo, onEscape]);
 }
 
-export default function Capacitacion({ onBackToUser }) {
-  const [seccionActiva, setSeccionActiva] = useState(null); // null | 'videos' | 'documentos' | 'envivo' | 'evaluacion'
-
-  const [datosPorTipo, setDatosPorTipo] = useState(() => ({
-    videos: loadItems('videos'),
-    documentos: loadItems('documentos'),
-    envivo: loadItems('envivo'),
-    evaluacion: loadItems('evaluacion')
-  }));
-
-  // Estado del modal de crear / editar
-  const [modalState, setModalState] = useState({
-    isOpen: false,
-    type: null,
-    editingId: null,
-    titulo: '',
-    descripcion: '',
-    fecha: '',
-    hour: '',
-    minute: '',
-    ampm: '',
-    enlace: ''
-  });
-
-  // Persistir cada categoría en localStorage cuando cambie
-  useEffect(() => {
-    saveItems('videos', datosPorTipo.videos);
-  }, [datosPorTipo.videos]);
-
-  useEffect(() => {
-    saveItems('documentos', datosPorTipo.documentos);
-  }, [datosPorTipo.documentos]);
-
-  useEffect(() => {
-    saveItems('envivo', datosPorTipo.envivo);
-  }, [datosPorTipo.envivo]);
-
-  useEffect(() => {
-    saveItems('evaluacion', datosPorTipo.evaluacion);
-  }, [datosPorTipo.evaluacion]);
-
-  // Cerrar modal con Escape
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && modalState.isOpen) {
-        closeModalContent();
-      }
-    };
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [modalState.isOpen]);
-
-  const openContentModal = (type, item = null) => {
-    const parsedTime = item?.hora ? parseTime12(item.hora) : { hour: '', minute: '', ampm: '' };
-    setModalState({
-      isOpen: true,
-      type,
-      editingId: item ? item.id : null,
-      titulo: item?.titulo || '',
-      descripcion: item?.descripcion || '',
-      fecha: item?.fecha || '',
-      hour: parsedTime.hour,
-      minute: parsedTime.minute,
-      ampm: parsedTime.ampm,
-      enlace: item?.enlace || ''
-    });
-  };
-
-  const closeModalContent = () => {
-    setModalState((prev) => ({
-      ...prev,
-      isOpen: false,
-      type: null,
-      editingId: null
-    }));
-  };
-
-  const handleModalFieldChange = (e) => {
-    const { name, value } = e.target;
-    setModalState((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmitModal = (e) => {
-    e.preventDefault();
-    const { type, editingId, titulo, descripcion, fecha, hour, minute, ampm, enlace } = modalState;
-    if (!type) return;
-
-    const currentList = datosPorTipo[type] || [];
-    const existingIndex = editingId ? currentList.findIndex((i) => i.id === editingId) : -1;
-
-    let updatedList;
-    if (type === 'evaluacion') {
-      const nuevaEvaluacion = {
-        id: editingId || Date.now().toString(),
-        enlace: enlace.trim(),
-        fecha: existingIndex >= 0 ? currentList[existingIndex].fecha : new Date().toISOString()
-      };
-
-      if (existingIndex >= 0) {
-        updatedList = currentList.map((item, idx) => (idx === existingIndex ? nuevaEvaluacion : item));
-      } else {
-        updatedList = [...currentList, nuevaEvaluacion];
-      }
-    } else {
-      const nuevoItem = {
-        id: editingId || Date.now().toString(),
-        titulo: titulo.trim(),
-        descripcion: descripcion.trim(),
-        enlace: enlace.trim()
-      };
-
-      if (type === 'envivo') {
-        nuevoItem.fecha = fecha;
-        nuevoItem.hora = hour && minute && ampm ? `${hour}:${minute} ${ampm}` : '';
-      }
-
-      if (existingIndex >= 0) {
-        updatedList = currentList.map((item, idx) => (idx === existingIndex ? nuevoItem : item));
-      } else {
-        updatedList = [...currentList, nuevoItem];
-      }
-    }
-
-    setDatosPorTipo((prev) => ({
-      ...prev,
-      [type]: updatedList
-    }));
-    closeModalContent();
-  };
-
-  const handleEliminarContenido = (type, id) => {
-    const list = datosPorTipo[type] || [];
-    const target = list.find((item) => item.id === id);
-    if (!target) return;
-
-    const nombre = target.titulo || 'esta evaluación';
-    if (
-      !window.confirm(
-        `¿Seguro que deseas eliminar "${nombre}"?\n\nEsta acción no se puede deshacer.`
-      )
-    ) {
-      return;
-    }
-
-    setDatosPorTipo((prev) => ({
-      ...prev,
-      [type]: (prev[type] || []).filter((item) => item.id !== id)
-    }));
-  };
-
-  const getModalTitle = () => {
-    const { type, editingId } = modalState;
-    const baseTitles = {
-      videos: editingId ? 'Editar video' : 'Agregar video',
-      documentos: editingId ? 'Editar documento' : 'Agregar documento',
-      envivo: editingId ? 'Editar sesión en vivo' : 'Agregar sesión en vivo',
-      evaluacion: editingId ? 'Editar evaluación' : 'Publicar nueva evaluación'
-    };
-    return baseTitles[type] || 'Agregar contenido';
-  };
-
-  const renderActionButtons = (type, item) => (
+/* ---------------------------------------------------------------
+   Botones Editar / Eliminar de cada elemento
+   --------------------------------------------------------------- */
+function ActionButtons({ onEdit, onDelete, puedeGestionar }) {
+  // [ROL: Admin y Reclutador] Editar / Eliminar: no se renderizan para los demás roles
+  if (!puedeGestionar) return null;
+  return (
     <div className="contenido-actions">
-      <button
-        className="btn-editar"
-        type="button"
-        onClick={() => openContentModal(type, item)}
-      >
-        <i className="bx bx-edit"></i> Editar
+      <button className="btn-editar" type="button" onClick={onEdit}>
+        <Pencil aria-hidden="true" /> Editar
       </button>
-      <button
-        className="btn-eliminar"
-        type="button"
-        onClick={() => handleEliminarContenido(type, item.id)}
-      >
-        <i className="bx bx-trash"></i> Eliminar
+      <button className="btn-eliminar" type="button" onClick={onDelete}>
+        <Trash2 aria-hidden="true" /> Eliminar
       </button>
     </div>
   );
+}
 
-  const renderSeccionContenido = (type) => {
+/* ===============================================================
+   Componente principal
+   =============================================================== */
+export default function Capacitacion() {
+  const navigate = useNavigate();
+  const [confirmar, dialogoConfirmar] = useConfirmar(); // cuadro de confirmación al eliminar
+
+  // [ROL: Admin y Reclutador] true solo para esos dos roles; el resto consume el contenido
+  const puedeGestionar = usePermisoEscritura('capacitacion');
+
+  // null = pantalla de opciones | 'videos' | 'documentos' | 'envivo' | 'evaluacion'
+  const [vista, setVista] = useState(null);
+  const [data, setData] = useState(() => ({
+    videos: loadItems('videos'),
+    documentos: loadItems('documentos'),
+    envivo: loadItems('envivo'),
+    evaluacion: loadItems('evaluacion'),
+  }));
+
+  // Modal: { type, item } (item = null al crear)
+  const [modal, setModal] = useState(null);
+  const [form, setForm] = useState(EMPTY_FORM);
+
+  /** Actualiza una lista y la guarda en localStorage. */
+  const updateItems = (type, updater) => {
+    setData((prev) => {
+      const next = updater(prev[type]);
+      saveItems(type, next);
+      return { ...prev, [type]: next };
+    });
+  };
+
+  /* ---------- Modal ---------- */
+  // [ROL: Admin y Reclutador] Crear / editar contenido
+  const openModal = (type, item = null) => {
+    if (!puedeGestionar) return;
+    const t = parseTime12(item?.hora || '');
+    setForm({
+      titulo: item?.titulo || '',
+      descripcion: item?.descripcion || '',
+      fecha: item?.fecha || '',
+      hour: t.hour,
+      minute: t.minute,
+      ampm: t.ampm,
+      enlace: item?.enlace || '',
+    });
+    setModal({ type, item });
+  };
+
+  const closeModal = () => {
+    setModal(null);
+    setForm(EMPTY_FORM);
+  };
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!modal || !puedeGestionar) return; // defensa extra: nadie más guarda contenido
+    const { type, item: editing } = modal;
+    const enlace = form.enlace.trim();
+
+    if (type === 'evaluacion') {
+      updateItems('evaluacion', (items) => {
+        if (editing) {
+          // Al editar se conserva la fecha de publicación original.
+          return items.map((it) => (it.id === editing.id ? { ...it, enlace } : it));
+        }
+        return [...items, { id: Date.now().toString(), enlace, fecha: new Date().toISOString() }];
+      });
+    } else {
+      const nuevo = {
+        id: editing?.id || Date.now().toString(),
+        titulo: form.titulo.trim(),
+        descripcion: form.descripcion.trim(),
+        enlace,
+      };
+      if (type === 'envivo') {
+        nuevo.fecha = form.fecha;
+        nuevo.hora = form.hour && form.minute && form.ampm ? `${form.hour}:${form.minute} ${form.ampm}` : '';
+      }
+      updateItems(type, (items) =>
+        editing ? items.map((it) => (it.id === editing.id ? nuevo : it)) : [...items, nuevo],
+      );
+    }
+    closeModal();
+  };
+
+  // [ROL: Admin y Reclutador] Eliminar contenido
+  const handleDelete = async (type, id) => {
+    if (!puedeGestionar) return;
+    const item = data[type].find((it) => it.id === id);
+    if (!item) return;
+    const nombre = item.titulo || 'esta evaluación';
+    if (!(await confirmar(`¿Seguro que deseas eliminar "${nombre}"?\n\nEsta acción no se puede deshacer.`))) return;
+    updateItems(type, (items) => items.filter((it) => it.id !== id));
+  };
+
+  /* ---------- Cerrar modal con Esc ---------- */
+  // (se registra solo mientras el modal está abierto)
+  const modalAbierto = !!modal;
+  useEscape(modalAbierto, closeModal);
+
+  /* =============================================================
+     VISTA: Videos / Documentos / En vivo
+     ============================================================= */
+  const renderSeccion = (type) => {
     const info = SECCIONES[type];
-    const items = (datosPorTipo[type] || []).slice().reverse(); // lo más reciente primero
+    const items = data[type].slice().reverse(); // lo más reciente primero
+    const esVideo = type === 'videos' || type === 'envivo';
 
     return (
-      <div id="contenido-capacitacion">
-        <button className="volver" type="button" onClick={() => setSeccionActiva(null)}>
+      <>
+        <button className="volver" type="button" onClick={() => setVista(null)}>
           ← Volver
         </button>
 
@@ -313,52 +344,41 @@ export default function Capacitacion({ onBackToUser }) {
           <h2>
             {info.icono} {info.nombre}
           </h2>
-          <button
-            className="btn-agregar"
-            type="button"
-            onClick={() => openContentModal(type)}
-          >
-            + Agregar
-          </button>
+          {/* [ROL: Admin y Reclutador] Formulario para agregar contenido (Videos / Documentos / En vivo) */}
+          {puedeGestionar && (
+            <button className="btn-agregar" type="button" onClick={() => openModal(type)}>
+              + Agregar
+            </button>
+          )}
         </div>
 
-        {items.length === 0 ? (
-          <p className="sin-contenido">Aún no hay contenido agregado.</p>
-        ) : (
-          <div className="lista-contenido">
-            {items.map((item) => {
-              const thumbnail =
-                type === 'videos' || type === 'envivo'
-                  ? getYouTubeThumbnail(item.enlace)
-                  : null;
-
+        <div className="lista-contenido">
+          {items.length === 0 ? (
+            <p className="sin-contenido">
+              {puedeGestionar ? 'Aún no hay contenido agregado.' : 'Aún no hay contenido disponible.'}
+            </p>
+          ) : (
+            items.map((item) => {
+              const thumbnail = esVideo ? getYouTubeThumbnail(item.enlace) : null;
+              const href = safeHref(item.enlace);
               return (
-                <div key={item.id} className="contenido-item">
+                <div className="contenido-item" key={item.id}>
                   {thumbnail ? (
-                    <a
-                      href={item.enlace}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="video-thumbnail"
-                    >
-                      <img
-                        src={thumbnail}
-                        alt={`Miniatura de ${item.titulo}`}
-                        loading="lazy"
-                      />
+                    <a href={href} target="_blank" rel="noopener noreferrer" className="video-thumbnail">
+                      <img src={thumbnail} alt={`Miniatura de ${item.titulo}`} loading="lazy" />
                       <span className="play-overlay">
-                        <i className="bx bx-play"></i>
+                        <Play aria-hidden="true" />
                       </span>
                       {type === 'envivo' && <span className="live-badge">EN VIVO</span>}
                     </a>
-                  ) : type === 'videos' || type === 'envivo' ? (
-                    <div className="video-thumbnail video-placeholder">
-                      <i
-                        className={`bx ${type === 'envivo' ? 'bx-broadcast' : 'bx-video'}`}
-                      ></i>
-                      {type === 'envivo' && <span className="live-badge">EN VIVO</span>}
-                    </div>
-                  ) : null}
+                  ) : (
+                    esVideo && (
+                      <div className="video-thumbnail video-placeholder">
+                        {type === 'envivo' ? <Radio aria-hidden="true" /> : <Video aria-hidden="true" />}
+                        {type === 'envivo' && <span className="live-badge">EN VIVO</span>}
+                      </div>
+                    )
+                  )}
 
                   <div className="contenido-item-body">
                     <h3>{item.titulo}</h3>
@@ -369,63 +389,61 @@ export default function Capacitacion({ onBackToUser }) {
                         {item.hora ? ` · ${formatTime12(item.hora)}` : ''}
                       </p>
                     )}
-                    <a
-                      href={item.enlace}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="enlace-item"
-                    >
+                    <a href={href} target="_blank" rel="noopener noreferrer" className="enlace-item">
                       Abrir enlace →
                     </a>
-                    {renderActionButtons(type, item)}
+                    {/* [ROL: Admin y Reclutador] Editar / Eliminar */}
+                    <ActionButtons
+                      puedeGestionar={puedeGestionar}
+                      onEdit={() => openModal(type, item)}
+                      onDelete={() => handleDelete(type, item.id)}
+                    />
                   </div>
                 </div>
               );
-            })}
-          </div>
-        )}
-      </div>
+            })
+          )}
+        </div>
+      </>
     );
   };
 
-  const renderEvaluacionVista = () => {
-    const evaluaciones = (datosPorTipo.evaluacion || [])
-      .slice()
-      .sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
-
+  /* =============================================================
+     VISTA: Evaluación
+     ============================================================= */
+  const renderEvaluacion = () => {
+    const evaluaciones = data.evaluacion.slice().sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
     const actual = evaluaciones[0];
     const anteriores = evaluaciones.slice(1);
 
     return (
-      <div id="contenido-capacitacion">
-        <button className="volver" type="button" onClick={() => setSeccionActiva(null)}>
+      <>
+        <button className="volver" type="button" onClick={() => setVista(null)}>
           ← Volver
         </button>
 
         <div className="contenido-header">
           <h2>📝 Evaluación</h2>
-          <button
-            className="btn-agregar"
-            type="button"
-            onClick={() => openContentModal('evaluacion')}
-          >
-            + Nueva evaluación
-          </button>
+          {/* [ROL: Admin y Reclutador] Formulario para publicar una evaluación */}
+          {puedeGestionar && (
+            <button className="btn-agregar" type="button" onClick={() => openModal('evaluacion')}>
+              + Nueva evaluación
+            </button>
+          )}
         </div>
 
         {actual ? (
           <div className="evaluacion-actual">
             <span className="etiqueta-actual">Evaluación actual</span>
             <p className="meta">Publicada el {formatearFecha(actual.fecha)}</p>
-            <a
-              href={actual.enlace}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-ir-evaluacion"
-            >
+            <a href={safeHref(actual.enlace)} target="_blank" rel="noopener noreferrer" className="btn-ir-evaluacion">
               Ir a la evaluación →
             </a>
-            {renderActionButtons('evaluacion', actual)}
+            <ActionButtons
+              puedeGestionar={puedeGestionar}
+              onEdit={() => openModal('evaluacion', actual)}
+              onDelete={() => handleDelete('evaluacion', actual.id)}
+            />
           </div>
         ) : (
           <p className="sin-contenido">Aún no se ha publicado ninguna evaluación.</p>
@@ -436,107 +454,47 @@ export default function Capacitacion({ onBackToUser }) {
             <h3 className="subtitulo-historial">Evaluaciones anteriores</h3>
             <div className="lista-contenido">
               {anteriores.map((ev) => (
-                <div key={ev.id} className="contenido-item">
-                  <div className="contenido-item-body">
-                    <p className="meta">Publicada el {formatearFecha(ev.fecha)}</p>
-                    <a
-                      href={ev.enlace}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="enlace-item"
-                    >
-                      Abrir enlace →
-                    </a>
-                    {renderActionButtons('evaluacion', ev)}
-                  </div>
+                <div className="contenido-item" key={ev.id}>
+                  <p className="meta">Publicada el {formatearFecha(ev.fecha)}</p>
+                  <a href={safeHref(ev.enlace)} target="_blank" rel="noopener noreferrer" className="enlace-item">
+                    Abrir enlace →
+                  </a>
+                  <ActionButtons
+                    puedeGestionar={puedeGestionar}
+                    onEdit={() => openModal('evaluacion', ev)}
+                    onDelete={() => handleDelete('evaluacion', ev.id)}
+                  />
                 </div>
               ))}
             </div>
           </>
         )}
-      </div>
+      </>
     );
   };
 
-  const esEvaluacionModal = modalState.type === 'evaluacion';
-  const esEnVivoModal = modalState.type === 'envivo';
+  /* =============================================================
+     MODAL genérico (agregar / editar)
+     ============================================================= */
+  const renderModal = () => {
+    if (!modal || !puedeGestionar) return null; // [ROL: Admin y Reclutador] el modal no existe para los demás
+    const { type, item } = modal;
+    const esEvaluacion = type === 'evaluacion';
+    const esEnVivo = type === 'envivo';
 
-  return (
-    <div className="capacitacion-container">
-      {!seccionActiva ? (
-        <>
-          <div className="page-header">
-            <div className="page-header-top">
-              <div>
-                <h1>Capacitación</h1>
-                <p className="descripcion">
-                  Accede a los recursos disponibles para tu capacitación.
-                </p>
-              </div>
-              <button
-                type="button"
-                className="btn-back-user"
-                onClick={() => {
-                  if (onBackToUser) {
-                    onBackToUser();
-                  } else {
-                    window.location.href = '../usuario.html';
-                  }
-                }}
-              >
-                <i className="bx bx-arrow-back"></i> Regresar a Usuario
-              </button>
-            </div>
+    return (
+      <div className="modal-overlay active" onClick={(e) => e.target === e.currentTarget && closeModal()}>
+        <div className="event-modal" role="dialog" aria-modal="true">
+          <div className="modal-header">
+            <h2>{TITULOS_MODAL[type][item ? 1 : 0]}</h2>
+            <button type="button" className="modal-close" aria-label="Cerrar" onClick={closeModal}>
+              ×
+            </button>
           </div>
 
-          <div className="opciones">
-            {OPCIONES_CAPACITACION.map((op) => (
-              <div
-                key={op.id}
-                id={op.id}
-                className="opcion"
-                onClick={() => setSeccionActiva(op.id)}
-              >
-                <div className="icono">
-                  <i className={`bx ${op.iconoClass}`}></i>
-                </div>
-                <h2>{op.titulo}</h2>
-                <p>{op.descripcion}</p>
-                <span className="ver-mas">
-                  Ver más <i className="bx bx-right-arrow-alt"></i>
-                </span>
-              </div>
-            ))}
-          </div>
-        </>
-      ) : seccionActiva === 'evaluacion' ? (
-        renderEvaluacionVista()
-      ) : (
-        renderSeccionContenido(seccionActiva)
-      )}
-
-      {/* Modal genérico para crear / editar */}
-      {modalState.isOpen && (
-        <div
-          className="modal-overlay active"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) closeModalContent();
-          }}
-        >
-          <div className="event-modal">
-            <div className="modal-header">
-              <h2>{getModalTitle()}</h2>
-              <button
-                type="button"
-                className="modal-close"
-                onClick={closeModalContent}
-              >
-                ×
-              </button>
-            </div>
-
-            <form onSubmit={handleSubmitModal}>
-              {!esEvaluacionModal && (
+          <form onSubmit={handleSubmit}>
+            {!esEvaluacion && (
+              <>
                 <div className="form-group">
                   <label htmlFor="content-titulo">Título</label>
                   <input
@@ -544,122 +502,152 @@ export default function Capacitacion({ onBackToUser }) {
                     id="content-titulo"
                     name="titulo"
                     placeholder="Ej: Introducción al sistema"
-                    value={modalState.titulo}
-                    onChange={handleModalFieldChange}
+                    value={form.titulo}
+                    onChange={handleChange}
                     autoFocus
                     required
                   />
                 </div>
-              )}
 
-              {!esEvaluacionModal && (
                 <div className="form-group">
                   <label htmlFor="content-descripcion">Descripción</label>
                   <textarea
                     id="content-descripcion"
                     name="descripcion"
                     placeholder="Breve descripción del contenido..."
-                    value={modalState.descripcion}
-                    onChange={handleModalFieldChange}
-                  ></textarea>
+                    value={form.descripcion}
+                    onChange={handleChange}
+                  />
                 </div>
-              )}
+              </>
+            )}
 
-              {esEnVivoModal && (
-                <div className="form-row">
-                  <div className="form-group">
-                    <label htmlFor="content-fecha">Fecha</label>
-                    <input
-                      type="date"
-                      id="content-fecha"
-                      name="fecha"
-                      value={modalState.fecha}
-                      onChange={handleModalFieldChange}
-                      required
-                    />
-                  </div>
-                  <div className="form-group">
-                    <label>Hora</label>
-                    <div className="time-selects">
-                      <select
-                        name="hour"
-                        aria-label="Hora"
-                        value={modalState.hour}
-                        onChange={handleModalFieldChange}
-                        required
-                      >
-                        <option value="">Hora</option>
-                        {HOURS_12.map((h) => (
-                          <option key={h} value={h}>
-                            {h}
-                          </option>
-                        ))}
-                      </select>
-                      <span>:</span>
-                      <select
-                        name="minute"
-                        aria-label="Minutos"
-                        value={modalState.minute}
-                        onChange={handleModalFieldChange}
-                        required
-                      >
-                        <option value="">Min</option>
-                        {MINUTES_60.map((m) => (
-                          <option key={m} value={m}>
-                            {m}
-                          </option>
-                        ))}
-                      </select>
-                      <select
-                        name="ampm"
-                        aria-label="AM o PM"
-                        value={modalState.ampm}
-                        onChange={handleModalFieldChange}
-                        required
-                      >
-                        <option value="">AM/PM</option>
-                        <option value="AM">AM</option>
-                        <option value="PM">PM</option>
-                      </select>
-                    </div>
+            {esEnVivo && (
+              <div className="form-row">
+                <div className="form-group">
+                  <label htmlFor="content-fecha">Fecha</label>
+                  <input
+                    type="date"
+                    id="content-fecha"
+                    name="fecha"
+                    value={form.fecha}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+                <div className="form-group">
+                  <label>Hora</label>
+                  <div className="time-selects">
+                    <select name="hour" aria-label="Hora" value={form.hour} onChange={handleChange} required>
+                      <option value="">Hora</option>
+                      {HOURS_12.map((h) => (
+                        <option key={h} value={h}>
+                          {h}
+                        </option>
+                      ))}
+                    </select>
+                    <span>:</span>
+                    <select name="minute" aria-label="Minutos" value={form.minute} onChange={handleChange} required>
+                      <option value="">Min</option>
+                      {MINUTES_60.map((m) => (
+                        <option key={m} value={m}>
+                          {m}
+                        </option>
+                      ))}
+                    </select>
+                    <select name="ampm" aria-label="AM o PM" value={form.ampm} onChange={handleChange} required>
+                      <option value="">AM/PM</option>
+                      <option value="AM">AM</option>
+                      <option value="PM">PM</option>
+                    </select>
                   </div>
                 </div>
-              )}
-
-              <div className="form-group">
-                <label htmlFor="content-enlace">
-                  {esEvaluacionModal ? 'Enlace del formulario (Google Forms)' : 'Enlace'}
-                </label>
-                <input
-                  type="url"
-                  id="content-enlace"
-                  name="enlace"
-                  placeholder={
-                    esEvaluacionModal ? 'https://forms.google.com/...' : 'https://...'
-                  }
-                  value={modalState.enlace}
-                  onChange={handleModalFieldChange}
-                  autoFocus={esEvaluacionModal}
-                  required
-                />
               </div>
+            )}
 
-              <div className="form-actions">
-                <button
-                  type="button"
-                  className="btn-cancel"
-                  onClick={closeModalContent}
-                >
-                  Cancelar
-                </button>
-                <button type="submit" className="btn-save">
-                  Guardar
-                </button>
-              </div>
-            </form>
-          </div>
+            <div className="form-group">
+              <label htmlFor="content-enlace">
+                {esEvaluacion ? 'Enlace del formulario (Google Forms)' : 'Enlace'}
+              </label>
+              <input
+                type="url"
+                id="content-enlace"
+                name="enlace"
+                placeholder={esEvaluacion ? 'https://forms.google.com/...' : 'https://...'}
+                value={form.enlace}
+                onChange={handleChange}
+                autoFocus={esEvaluacion}
+                required
+              />
+            </div>
+
+            <div className="form-actions">
+              <button type="button" className="btn-cancel" onClick={closeModal}>
+                Cancelar
+              </button>
+              <button type="submit" className="btn-save">
+                Guardar
+              </button>
+            </div>
+          </form>
         </div>
-      )}
+      </div>
+    );
+  };
+
+  /* =============================================================
+     RENDER
+     ============================================================= */
+  return (
+    <div className="capacitacion-page">
+      <div className="capacitacion-container">
+        {vista === null ? (
+          <>
+            <div className="page-header">
+              <div className="page-header-top">
+                <div>
+                  <h1>Capacitación</h1>
+                  <p className="descripcion">
+                    {puedeGestionar
+                      ? 'Publica y administra los recursos de capacitación.'
+                      : 'Accede a los recursos disponibles para tu capacitación.'}
+                  </p>
+                </div>
+                <button type="button" className="btn-back-user" onClick={() => navigate('/usuario')}>
+                  <ArrowLeft aria-hidden="true" /> Regresar a Usuario
+                </button>
+              </div>
+            </div>
+
+            <div className="opciones">
+              {OPCIONES.map(({ id, Icon, titulo, texto }) => (
+                <div
+                  key={id}
+                  className="opcion"
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setVista(id)}
+                  onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setVista(id))}
+                >
+                  <div className="icono">
+                    <Icon aria-hidden="true" />
+                  </div>
+                  <h2>{titulo}</h2>
+                  <p>{texto}</p>
+                  <span className="ver-mas">
+                    Ver más <ArrowRight aria-hidden="true" />
+                  </span>
+                </div>
+              ))}
+            </div>
+          </>
+        ) : (
+          <div id="contenido-capacitacion">{vista === 'evaluacion' ? renderEvaluacion() : renderSeccion(vista)}</div>
+        )}
+      </div>
+
+      {renderModal()}
+      {dialogoConfirmar}
     </div>
   );
 }
