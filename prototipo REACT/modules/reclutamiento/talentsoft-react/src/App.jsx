@@ -27,11 +27,11 @@ import BancoCandidatos from './pages/recruitment/BancoCandidatos';
 import EvaluacionTecnica from './pages/recruitment/EvaluacionTecnica';
 import HistorialProceso from './pages/recruitment/HistorialProceso';
 import Asistencia from './modules/procesos-administrativos/Asistencia';
-import Calendario from './modules/Bienestar-salud/Calendario/Calendario';
+import Calendario from './modules/bienestar-salud/Calendario/Calendario';
 import Usuarios from './modules/usuarios/Usuarios';
-import Capacitacion from './modules/Bienestar-salud/Capacitacion/Capacitacion';
-import Incentivos from './modules/Bienestar-salud/Incentivos/Incentivos';
-import Salud from './modules/Bienestar-salud/Salud/Salud';
+import Capacitacion from './modules/bienestar-salud/Capacitacion/Capacitacion';
+import Incentivos from './modules/bienestar-salud/Incentivos/Incentivos';
+import Salud from './modules/bienestar-salud/Salud/Salud';
 import Reportes from './modules/reportes/Reportes';
 import Configuracion from './modules/registrar-personal/configuracion/Configuracion';
 
